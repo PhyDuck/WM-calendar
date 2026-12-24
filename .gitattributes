@@ -1,0 +1,7 @@
+*.bat -text
+*.ps1 -text
+使用说明.txt -text
+*.command text eol=lf
+*.pl text eol=lf
+*.html text eol=lf
+*.png binary

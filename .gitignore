@@ -1,0 +1,6 @@
+# 个人账本，不要提交
+data/
+*.csv
+*.zip
+*.tmp
+.DS_Store
