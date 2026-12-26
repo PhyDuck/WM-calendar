@@ -5,3 +5,6 @@
 *.pl text eol=lf
 *.html text eol=lf
 *.png binary
+*.swift text eol=lf
+*.pbxproj text eol=lf
+*.plist text eol=lf

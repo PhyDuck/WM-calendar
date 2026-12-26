@@ -2,15 +2,20 @@
 
 给招商银行理财持仓用的本地记账工具。填产品代码和金额，它自动取净值，算出每天赚多少。
 
-Windows 和 Mac 通用，不用安装任何软件，账本只存在自己的电脑上。
+账本只存在自己的设备上，不登录银行账户。有两个版本：
+
+| 版本 | 适合 | 下载 |
+|---|---|---|
+| 电脑版 | Windows 和 Mac，不用安装任何软件 | [desktop-v1.0.0](https://github.com/PhyDuck/WM-calendar/releases/tag/desktop-v1.0.0) |
+| iOS 版 | iPhone，需要有 Mac 并用 Xcode 自己安装 | [ios-v1.0.0](https://github.com/PhyDuck/WM-calendar/releases/tag/ios-v1.0.0) |
 
 ![日历，图中为虚构数据](docs/cal.png)
 
 ![持仓，图中为虚构数据](docs/hold.png)
 
-## 使用
+## 使用电脑版
 
-1. 点页面上的 **Code → Download ZIP**，完整解压到一个固定的文件夹。
+1. 在上面的下载链接里下载 `WM-calendar-desktop-v1.0.0.zip`，完整解压到一个固定的文件夹。
 2. Mac 双击 `Mac 双击启动.command`，Windows 双击 `Windows 双击启动.bat`，浏览器会自动打开。
 3. 使用时不要关闭弹出的小窗口，关掉就是退出。
 
@@ -21,6 +26,8 @@ Windows 和 Mac 通用，不用安装任何软件，账本只存在自己的电�
 
 更详细的说明见 [使用说明.txt](使用说明.txt)。
 
+iOS 版的安装步骤见 [ios/README.md](ios/README.md)。
+
 ## 功能
 
 - **记账**：填代码自动查出名称、持有期限和净值；可以按持仓金额反推成本、份额和买入日，也可以逐笔记买入和赎回。
@@ -28,7 +35,7 @@ Windows 和 Mac 通用，不用安装任何软件，账本只存在自己的电�
 - **持仓**：占比、收益、净值、日均万收和可赎日，每列都能排序。
 - **解读**：国债和信用债收益率的变化，各产品对利率的敏感度，以及按固定规则生成的文字。
 - **隐藏金额**：只显示万收和占比。
-- 开着时每小时自动同步，每日收益可以导出 CSV。
+- 电脑版开着时每小时自动同步，iOS 版打开时自动更新；每日收益可以导出 CSV。
 
 ## 计算口径
 
@@ -41,8 +48,8 @@ Windows 和 Mac 通用，不用安装任何软件，账本只存在自己的电�
 
 ## 数据与隐私
 
-- 账本保存在程序文件夹的 `data` 里，不会上传。这个文件夹已写进 `.gitignore`。
-- 本地服务只监听 `127.0.0.1`，其他设备访问不到。
+- 电脑版的账本保存在程序文件夹的 `data` 里，不会上传。这个文件夹已写进 `.gitignore`。iOS 版的账本保存在 App 自己的目录里。
+- 电脑版的本地服务只监听 `127.0.0.1`，其他设备访问不到。
 - 联网只用来查产品、净值和收益率，发出去的只有产品代码和日期，不登录任何账户。
 
 ## 文件
@@ -52,9 +59,10 @@ Windows 和 Mac 通用，不用安装任何软件，账本只存在自己的电�
 | `app/index.html` | 整个界面和计算逻辑 |
 | `app/server.pl` | Mac 端本地服务，用系统自带的 Perl 和 curl |
 | `app/server.ps1` | Windows 端本地服务，用系统自带的 PowerShell |
+| `ios/` | iOS 版的 Xcode 工程 |
 
 ## 说明
 
 本项目与招商银行、中央国债登记结算公司无关。数据来自它们公开网页使用的接口，对方改动后可能取不到。计算结果仅供记账参考，以招行显示为准，不构成投资建议。
 
-数字字体为 Barlow Semi Condensed，许可见 [licenses/Barlow-OFL.txt](licenses/Barlow-OFL.txt)。
+电脑版的数字字体为 Barlow Semi Condensed，许可见 [licenses/Barlow-OFL.txt](licenses/Barlow-OFL.txt)。

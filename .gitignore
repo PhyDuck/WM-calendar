@@ -4,3 +4,8 @@ data/
 *.zip
 *.tmp
 .DS_Store
+xcuserdata/
+DerivedData/
+build/
+ledger-seed.json
+*备份*.json

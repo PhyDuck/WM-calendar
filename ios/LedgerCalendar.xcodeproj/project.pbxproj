@@ -1,0 +1,184 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+		85D958DABF91B44FFB6FACCC /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA98C79EFE0A500650C011F4 /* App.swift */; };
+		F9073DE71369A7D737F8CF07 /* LedgerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF281DF8BE95FA2FF1BC3B13 /* LedgerViewController.swift */; };
+		B3BB2594AD6BA81492FE7F06 /* LedgerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 079C9377CB11D73B361ED4F2 /* LedgerStore.swift */; };
+		0F796F533E8B904D67EA0B2F /* BankClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 822823CC1CDA6DA20E3248CA /* BankClient.swift */; };
+		8056E6251AB6F51901FB9B1B /* LedgerError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9674DB6F895A0A7E258E9AA1 /* LedgerError.swift */; };
+		887BE0E24B4166D19A679FCA /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 5077EAFE552017C15E89D287 /* index.html */; };
+		92BD27EEFD8E8B17905318D6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 60FA72A05281DB7609019B18 /* Assets.xcassets */; };
+
+		D2A57DC1D883FD21FB995169 /* LedgerCalendar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LedgerCalendar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA98C79EFE0A500650C011F4 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		CF281DF8BE95FA2FF1BC3B13 /* LedgerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerViewController.swift; sourceTree = "<group>"; };
+		079C9377CB11D73B361ED4F2 /* LedgerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerStore.swift; sourceTree = "<group>"; };
+		822823CC1CDA6DA20E3248CA /* BankClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankClient.swift; sourceTree = "<group>"; };
+		9674DB6F895A0A7E258E9AA1 /* LedgerError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerError.swift; sourceTree = "<group>"; };
+		5077EAFE552017C15E89D287 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = "index.html"; path = "Web/index.html"; sourceTree = "<group>"; };
+		60FA72A05281DB7609019B18 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		707A1B8AA6F495C9BF6658C2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8F51EF3B9040A527832BEBBA /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
+		); runOnlyForDeploymentPostprocessing = 0; };
+		63A9F0EA7BB98050796B649E = {isa = PBXGroup; children = (
+			AAE3C71672121C2397F9F81F /* LedgerCalendar */,
+			D6E4A9B6646C62FC48BAA6DD /* Products */,
+		); sourceTree = "<group>"; };
+		D6E4A9B6646C62FC48BAA6DD /* Products */ = {isa = PBXGroup; children = (
+			D2A57DC1D883FD21FB995169 /* LedgerCalendar.app */,
+		); name = Products; sourceTree = "<group>"; };
+		AAE3C71672121C2397F9F81F /* LedgerCalendar */ = {isa = PBXGroup; children = (
+			DA98C79EFE0A500650C011F4 /* App.swift */,
+			CF281DF8BE95FA2FF1BC3B13 /* LedgerViewController.swift */,
+			079C9377CB11D73B361ED4F2 /* LedgerStore.swift */,
+			822823CC1CDA6DA20E3248CA /* BankClient.swift */,
+			9674DB6F895A0A7E258E9AA1 /* LedgerError.swift */,
+			5077EAFE552017C15E89D287 /* index.html */,
+			60FA72A05281DB7609019B18 /* Assets.xcassets */,
+			707A1B8AA6F495C9BF6658C2 /* Info.plist */,
+		); path = LedgerCalendar; sourceTree = "<group>"; };
+		058DE92451763E137316DF3A /* LedgerCalendar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 42E7EF3662A4459C9C98F897;
+			buildPhases = (
+				70EFB0EA53D4AFD2D2BE19A5 /* Sources */,
+				8F51EF3B9040A527832BEBBA /* Frameworks */,
+				48E4F8BD6687C68D9CF73431 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LedgerCalendar;
+			productName = LedgerCalendar;
+			productReference = D2A57DC1D883FD21FB995169 /* LedgerCalendar.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4DC844ABCCFC0D132D087C1C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = 1746C6E2409525C3FFBB01D7;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = 63A9F0EA7BB98050796B649E;
+			productRefGroup = D6E4A9B6646C62FC48BAA6DD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				058DE92451763E137316DF3A /* LedgerCalendar */,
+			);
+		};
+		48E4F8BD6687C68D9CF73431 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+			887BE0E24B4166D19A679FCA /* index.html in Resources */,
+			92BD27EEFD8E8B17905318D6 /* Assets.xcassets in Resources */,
+		); runOnlyForDeploymentPostprocessing = 0; };
+		70EFB0EA53D4AFD2D2BE19A5 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+			85D958DABF91B44FFB6FACCC /* App.swift in Sources */,
+			F9073DE71369A7D737F8CF07 /* LedgerViewController.swift in Sources */,
+			B3BB2594AD6BA81492FE7F06 /* LedgerStore.swift in Sources */,
+			0F796F533E8B904D67EA0B2F /* BankClient.swift in Sources */,
+			8056E6251AB6F51901FB9B1B /* LedgerError.swift in Sources */,
+		); runOnlyForDeploymentPostprocessing = 0; };
+		B69466B536F8CE43B6356EC1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		64E1E1CBE1CA8E88EF3A838A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		626726E60BD1215F36719A30 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LedgerCalendar/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourname.wmcalendar;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E7D707A26E7F7B6FF52C489C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LedgerCalendar/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourname.wmcalendar;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		1746C6E2409525C3FFBB01D7 = {isa = XCConfigurationList; buildConfigurations = (
+			B69466B536F8CE43B6356EC1 /* Debug */,
+			64E1E1CBE1CA8E88EF3A838A /* Release */,
+		); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		42E7EF3662A4459C9C98F897 = {isa = XCConfigurationList; buildConfigurations = (
+			626726E60BD1215F36719A30 /* Debug */,
+			E7D707A26E7F7B6FF52C489C /* Release */,
+		); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = 4DC844ABCCFC0D132D087C1C /* Project object */;
+}
