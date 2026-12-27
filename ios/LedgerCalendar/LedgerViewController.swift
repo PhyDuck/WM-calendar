@@ -25,26 +25,55 @@ private enum LedgerSection: String, CaseIterable {
     }
 }
 
-/// 一个标签对应的空页面。四个标签共用同一个网页，切到哪个就放进哪个
-private final class TabPage: UIViewController {
-    let section: LedgerSection
+/// 配色由网页里的设置决定，这里存着按钮、标签栏和页面底色，下次打开直接用
+@MainActor
+private enum Theme {
+    private static let key = "themeColors"
+    /// 依次为：强调色浅、强调色深、页面底色浅、页面底色深
+    private(set) static var colors = UserDefaults.standard.stringArray(forKey: key) ?? ["#a3645e", "#ad6e67", "#f6f3f1", "#000000"]
 
-    init(section: LedgerSection) {
-        self.section = section
-        super.init(nibName: nil, bundle: nil)
+    static var accent: UIColor { pair(0) }
+    static var page: UIColor { pair(2) }
+
+    /// 有变化才返回 true
+    static func set(_ new: [String]) -> Bool {
+        guard new.count == 4, new != colors else { return false }
+        colors = new
+        UserDefaults.standard.set(new, forKey: key)
+        return true
     }
+
+    private static func pair(_ index: Int) -> UIColor {
+        guard colors.count == 4 else { return .systemGray }
+        let light = color(colors[index]), dark = color(colors[index + 1])
+        return UIColor { $0.userInterfaceStyle == .dark ? dark : light }
+    }
+
+    private static func color(_ hex: String) -> UIColor {
+        let v = UInt32(hex.dropFirst(), radix: 16) ?? 0x808080
+        return UIColor(red: CGFloat(v >> 16 & 255) / 255, green: CGFloat(v >> 8 & 255) / 255, blue: CGFloat(v & 255) / 255, alpha: 1)
+    }
+}
+
+/// 放网页的空页面。整个 App 只有一个网页，显示到哪一页就放进哪一页
+private class WebPage: UIViewController {
+    /// 网页去了下一页时，这一页上盖着的定格画面
+    private(set) var cover: UIView?
+
+    init() { super.init(nibName: nil, bundle: nil) }
 
     required init?(coder: NSCoder) { fatalError("不使用 storyboard") }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor(named: "Page")
+        view.backgroundColor = Theme.page
+        navigationItem.backButtonDisplayMode = .minimal
     }
 
     /// 网页铺满整页，从导航栏和标签栏的玻璃底下滑过；上下留白由系统按栏的高度自动加
     func mount(_ web: WKWebView) {
         guard web.superview !== view else { return }
-        view.addSubview(web)
+        view.insertSubview(web, at: 0)
         NSLayoutConstraint.activate([
             web.topAnchor.constraint(equalTo: view.topAnchor),
             web.leadingAnchor.constraint(equalTo: view.leadingAnchor),
@@ -52,6 +81,64 @@ private final class TabPage: UIViewController {
             web.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
         setContentScrollView(web.scrollView)
+    }
+
+    /// 把现在的样子定格盖在网页上，这样网页换内容时看不出来，返回时也能看到原来的页面。
+    /// 原生按钮直接挪到定格画面上，避免玻璃效果截不全
+    func freeze(_ web: WKWebView, _ controls: NativeControls) async {
+        thaw(animated: false)
+        web.scrollView.setContentOffset(web.scrollView.contentOffset, animated: false)
+        let holder = UIView(frame: view.bounds)
+        holder.isUserInteractionEnabled = false
+        holder.clipsToBounds = true
+        view.addSubview(holder)
+        cover = holder
+        controls.move(to: holder, from: web.scrollView)
+        // 等两帧，让屏幕上的网页层里不再有原生按钮
+        try? await Task.sleep(nanoseconds: 35_000_000)
+        guard cover === holder, let picture = web.snapshotView(afterScreenUpdates: false) else { return }
+        picture.frame = web.frame
+        holder.backgroundColor = Theme.page
+        holder.insertSubview(picture, at: 0)
+    }
+
+    func thaw(animated: Bool, duration: TimeInterval = 0.15) {
+        guard let old = cover else { return }
+        cover = nil
+        guard animated else { return old.removeFromSuperview() }
+        UIView.animate(withDuration: duration, animations: { old.alpha = 0 }, completion: { _ in old.removeFromSuperview() })
+    }
+}
+
+/// 一个标签的首页
+private final class TabPage: WebPage {
+    let section: LedgerSection
+
+    init(section: LedgerSection) {
+        self.section = section
+        super.init()
+    }
+
+    required init?(coder: NSCoder) { fatalError("不使用 storyboard") }
+}
+
+/// 产品详情、表单这类子页面，由系统导航推入和滑回
+private final class SubPage: WebPage {
+    private var incoming: WKWebView?
+
+    init(web: WKWebView) {
+        incoming = web
+        super.init()
+        hidesBottomBarWhenPushed = true
+    }
+
+    required init?(coder: NSCoder) { fatalError("不使用 storyboard") }
+
+    /// 等页面进了窗口、滑入动画即将开始时，再把网页接过来，网页才不会闪白。只接一次
+    override func viewIsAppearing(_ animated: Bool) {
+        super.viewIsAppearing(animated)
+        if let web = incoming { mount(web) }
+        incoming = nil
     }
 }
 
@@ -95,6 +182,21 @@ private final class NativeControls {
 
     func removeAll() {
         for item in shown.values { item.view.removeFromSuperview() }
+        shown = [:]
+    }
+
+    /// 换配色后重新上色
+    func retint() {
+        for item in shown.values { update(item.view, item.spec) }
+    }
+
+    /// 把现在的控件原位挪到另一个视图上，不再管它们
+    func move(to holder: UIView, from scrollView: UIScrollView) {
+        for item in shown.values {
+            let frame = holder.convert(item.view.frame, from: scrollView)
+            holder.addSubview(item.view)
+            item.view.frame = frame
+        }
         shown = [:]
     }
 
@@ -160,7 +262,7 @@ private final class NativeControls {
         config.titleLineBreakMode = .byTruncatingTail
         config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 10)
         config.baseForegroundColor = spec.isPrimary ? .white : spec.isDanger ? .systemRed : .label
-        button.tintColor = UIColor(red: 0.784, green: 0.157, blue: 0.118, alpha: 1)
+        button.tintColor = Theme.accent
 
         if spec.kind == .menu {
             config.title = spec.items.indices.contains(spec.selected) ? spec.items[spec.selected] : ""
@@ -195,20 +297,24 @@ final class LedgerViewController: UITabBarController {
               let args = String(data: data, encoding: .utf8) else { return }
         self?.run("ios.ctl(...\(args))")
     }
-    private var isSub = false
     private var isHiddenAmount = false
+    /// 刚换过配色：返回时下面那页的定格画面还是旧颜色，淡出放慢一点
+    private var themeChanged = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
         store = try? LedgerStore.standard()
-        view.backgroundColor = UIColor(named: "Page")
+        view.backgroundColor = Theme.page
         delegate = self
-        tabBar.tintColor = UIColor(named: "Band")
+        tabBar.tintColor = Theme.accent
 
         pages = LedgerSection.allCases.map { TabPage(section: $0) }
         viewControllers = pages.map { page in
             let nav = UINavigationController(rootViewController: page)
             nav.navigationBar.tintColor = .label
+            nav.delegate = self
+            // 只从屏幕左边缘右滑返回；整页都能滑的话，会和在曲线上左右拖动看数冲突
+            if #available(iOS 26.0, *) { nav.interactiveContentPopGestureRecognizer?.isEnabled = false }
             nav.tabBarItem = UITabBarItem(title: page.section.title, image: UIImage(systemName: page.section.symbol), selectedImage: nil)
             return nav
         }
@@ -216,7 +322,7 @@ final class LedgerViewController: UITabBarController {
         let web = makeWebView()
         webView = web
         pages[0].mount(web)
-        updateBars(animated: false)
+        updateBars()
         web.load(URLRequest(url: PageHandler.page))
     }
 
@@ -229,29 +335,15 @@ final class LedgerViewController: UITabBarController {
         web.navigationDelegate = self
         web.allowsLinkPreview = false
         web.isOpaque = false
-        web.backgroundColor = UIColor(named: "Page")
-        web.underPageBackgroundColor = UIColor(named: "Page")
+        web.backgroundColor = Theme.page
+        web.underPageBackgroundColor = Theme.page
         web.scrollView.keyboardDismissMode = .interactive
         web.translatesAutoresizingMaskIntoConstraints = false
         #if DEBUG
         web.isInspectable = true
         #endif
-
-        #if os(iOS)
-        // 子页面里从左边缘右滑返回
-        let edge = UIScreenEdgePanGestureRecognizer(target: self, action: #selector(swipeBack(_:)))
-        edge.edges = .left
-        web.addGestureRecognizer(edge)
-        web.scrollView.panGestureRecognizer.require(toFail: edge)
-        #endif
         return web
     }
-
-    #if os(iOS)
-    @objc private func swipeBack(_ gesture: UIScreenEdgePanGestureRecognizer) {
-        if gesture.state == .recognized, isSub { run("ios.back()") }
-    }
-    #endif
 
     private func run(_ script: String) {
         webView?.evaluateJavaScript("window.ios&&" + script, completionHandler: nil)
@@ -261,24 +353,15 @@ final class LedgerViewController: UITabBarController {
 
     private var currentPage: TabPage? { pages.indices.contains(selectedIndex) ? pages[selectedIndex] : pages.first }
 
-    private func updateBars(animated: Bool) {
+    private func updateBars() {
         guard let page = currentPage else { return }
         let item = page.navigationItem
-        if isSub {
-            item.title = nil
-            item.setLeftBarButtonItems([button("chevron.backward", "返回") { $0.run("ios.back()") }], animated: animated)
-            item.setRightBarButtonItems([], animated: animated)
-        } else {
-            item.title = page.section.title
-            item.setLeftBarButtonItems([
-                button(isHiddenAmount ? "eye.slash" : "eye", isHiddenAmount ? "显示金额" : "隐藏金额") { $0.run("ios.eye()") }
-            ], animated: false)
-            item.setRightBarButtonItems([addButton(), button("gearshape", "设置") { $0.run("ios.open('set')") }], animated: animated)
-        }
-        if #available(iOS 18.0, *) {
-            if isTabBarHidden != isSub { setTabBarHidden(isSub, animated: animated) }
-        } else {
-            tabBar.isHidden = isSub
+        item.title = page.section.title
+        item.setLeftBarButtonItems([
+            button(isHiddenAmount ? "eye.slash" : "eye", isHiddenAmount ? "显示金额" : "隐藏金额") { $0.run("ios.eye()") }
+        ], animated: false)
+        if item.rightBarButtonItems?.isEmpty ?? true {
+            item.setRightBarButtonItems([addButton(), button("gearshape", "设置") { $0.run("ios.open('set')") }], animated: false)
         }
     }
 
@@ -305,21 +388,52 @@ final class LedgerViewController: UITabBarController {
         item.accessibilityLabel = "记一笔"
         if #available(iOS 26.0, *) {
             item.style = .prominent
-            item.tintColor = UIColor(red: 0.784, green: 0.157, blue: 0.118, alpha: 1)
+            item.tintColor = Theme.accent
         }
         return item
     }
 
-    private func pageChanged(view name: String, sub: Bool, hide: Bool, initial: Bool) {
-        // 网页重新载入后会回到日历，标签跟着回去
-        if initial, let web = webView, let index = pages.firstIndex(where: { $0.section.rawValue == name }), index != selectedIndex {
-            selectedIndex = index
-            pages[index].mount(web)
+    private func pageChanged(view name: String, hide: Bool, initial: Bool) {
+        // 网页重新载入后会回到日历，标签和子页面跟着回去
+        if initial, let web = webView {
+            if let index = pages.firstIndex(where: { $0.section.rawValue == name }), index != selectedIndex { selectedIndex = index }
+            for page in pages {
+                page.thaw(animated: false)
+                page.navigationController?.popToRootViewController(animated: false)
+            }
+            currentPage?.mount(web)
         }
-        let animated = !initial && sub != isSub
-        isSub = sub
         isHiddenAmount = hide
-        updateBars(animated: animated)
+        updateBars()
+    }
+
+    private func applyTheme(_ colors: [String]) {
+        guard Theme.set(colors) else { return }
+        view.backgroundColor = Theme.page
+        tabBar.tintColor = Theme.accent
+        webView?.backgroundColor = Theme.page
+        webView?.underPageBackgroundColor = Theme.page
+        for page in pages {
+            for shown in page.navigationController?.viewControllers ?? [page] { shown.view.backgroundColor = Theme.page }
+            page.navigationItem.rightBarButtonItems = nil
+        }
+        controls.retint()
+        updateBars()
+        themeChanged = true
+    }
+
+    // MARK: 子页面
+
+    private var currentNav: UINavigationController? { currentPage?.navigationController }
+
+    /// 把网页推到新的一页，等滑入动画结束
+    private func pushSubPage() async {
+        guard let nav = currentNav, let web = webView else { return }
+        nav.pushViewController(SubPage(web: web), animated: true)
+        guard let moving = nav.transitionCoordinator else { return }
+        await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
+            if !moving.animate(alongsideTransition: nil, completion: { _ in done.resume() }) { done.resume() }
+        }
     }
 
     // MARK: 网页发来的请求
@@ -328,7 +442,8 @@ final class LedgerViewController: UITabBarController {
         guard let msg = body as? [String: Any], let action = msg["action"] as? String else { throw LedgerError("请求不对") }
         func arg(_ key: String) -> String { msg[key] as? String ?? "" }
         if action == "ui" {
-            pageChanged(view: arg("view"), sub: msg["sub"] as? Bool ?? false, hide: msg["hide"] as? Bool ?? false, initial: msg["initial"] as? Bool ?? false)
+            applyTheme(msg["colors"] as? [String] ?? [])
+            pageChanged(view: arg("view"), hide: msg["hide"] as? Bool ?? false, initial: msg["initial"] as? Bool ?? false)
             return true
         }
         if action == "controls" {
@@ -336,6 +451,25 @@ final class LedgerViewController: UITabBarController {
             let list = msg["items"] as? [[String: Any]] ?? []
             controls.apply(list.compactMap { ControlSpec($0) }, in: web.scrollView)
             return true
+        }
+        switch action {
+        case "snap":
+            if let web = webView, let page = currentNav?.topViewController as? WebPage { await page.freeze(web, controls) }
+            return true
+        case "unsnap", "shown":
+            (currentNav?.topViewController as? WebPage)?.thaw(animated: action == "shown", duration: themeChanged ? 0.35 : 0.15)
+            themeChanged = false
+            return true
+        case "push":
+            await pushSubPage()
+            return true
+        case "pop":
+            guard let nav = currentNav, nav.viewControllers.count > 1 else { throw LedgerError("已经在首页") }
+            nav.view.endEditing(true)
+            nav.popToRootViewController(animated: true)
+            return true
+        default:
+            break
         }
         guard let store else { throw LedgerError("打不开账本，请检查手机剩余空间") }
 
@@ -357,6 +491,10 @@ final class LedgerViewController: UITabBarController {
             return try await bank.send(BankClient.curvesRequest(from: arg("a"), to: arg("b")), site: "中债网站").base64EncodedString()
         case "share":
             try share(data: Data(arg("text").utf8), name: arg("filename"))
+            return true
+        case "shareImage":
+            guard let image = Data(base64Encoded: arg("base64")), !image.isEmpty else { throw LedgerError("图片没有生成好，请再试一次") }
+            try share(data: image, name: arg("filename"))
             return true
         case "backup":
             let day = DateFormatter()
@@ -431,8 +569,23 @@ extension LedgerViewController: UITabBarControllerDelegate {
         // 换页时先收起上一页的控件，新页面会马上报上自己的
         if web.superview !== page.view { controls.removeAll() }
         page.mount(web)
-        updateBars(animated: false)
+        updateBars()
         run("ios.tab('\(page.section.rawValue)')")
+    }
+}
+
+extension LedgerViewController: UINavigationControllerDelegate {
+    /// 返回动画走完（点返回、左边缘右滑、保存后自动返回都会到这里）：把网页接回这一页，再让它恢复这一页的内容。
+    /// 右滑到一半又松手取消时不会调用
+    func navigationController(_ nav: UINavigationController, didShow viewController: UIViewController, animated: Bool) {
+        guard let page = viewController as? WebPage, let cover = page.cover, let web = webView, web.superview !== page.view else { return }
+        controls.removeAll()
+        page.mount(web)
+        run("ios.popped(\(nav.viewControllers.count - 1))")
+        // 网页画好会来通知撤掉定格画面；万一没来，也不能一直盖着
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak page] in
+            if let page, page.cover === cover { page.thaw(animated: true) }
+        }
     }
 }
 

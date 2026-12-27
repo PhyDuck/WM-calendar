@@ -22,6 +22,20 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+// 配色：每项是 [浅色, 深色]。band 顶部卡片，on 卡片上的字，acc 按钮和标签栏，page 页面底色，
+// red/heat 赚（字/底色），teal/cool 亏（字/底色），s1 到 s3 曲线
+const SKINS={
+rose:{n:'豆沙',band:['#ecd9d4','#5c403d'],on:['#573a36','#f8ece9'],soft:['#f6f2f0','#2c2c2e'],acc:['#a3645e','#ad6e67'],page:['#f6f3f1','#000000'],red:['#a8544c','#e0a097'],heat:['#cd8a80','#b8776d'],teal:['#4a776c','#8fbcb0'],cool:['#86aea3','#5a877b'],s1:['#ac5f57','#d98f84'],s2:['#5d7f9f','#8aa9c6'],s3:['#8c7644','#bfa768']},
+oat:{n:'燕麦',band:['#e9ddcf','#4a4036'],on:['#4a3d32','#f1e8dc'],soft:['#f6f3ee','#2c2c2e'],acc:['#876b52','#967a60'],page:['#f7f5f1','#000000'],red:['#a85a3e','#dda284'],heat:['#d19d7e','#b5805f'],teal:['#4f7768','#96bba9'],cool:['#92b3a3','#5f8a77'],s1:['#b06a4c','#d9987a'],s2:['#64829a','#8fabc2'],s3:['#8a7a4a','#bfab70']},
+mist:{n:'雾蓝',band:['#d8e1e9','#3c4c5b'],on:['#31465a','#eaf0f5'],soft:['#f1f4f6','#2c2c2e'],acc:['#5b768e','#66829a'],page:['#f2f4f6','#000000'],red:['#a8574f','#df9f96'],heat:['#d2948a','#b3766d'],teal:['#45766f','#8dbab3'],cool:['#84aea8','#56847d'],s1:['#b0645b','#d98f84'],s2:['#54789a','#86a8c8'],s3:['#8a7744','#bda769']},
+red:{n:'经典红',band:['#c8281e','#a3231a'],on:['#ffffff','#ffffff'],soft:['#f2f2f7','#2c2c2e'],acc:['#c8281e','#d8392d'],page:['#f2f2f7','#000000'],red:['#c8281e','#ff6b5e'],heat:['#e2382c','#e0473a'],teal:['#0a736d','#4fc4ba'],cool:['#1d9c92','#1f8a81'],s1:['#c8281e','#f2604f'],s2:['#2563c9','#4f8fe8'],s3:['#8a6a00','#b8901c']}};
+let skin='rose';try{const k=localStorage.getItem('skin');if(SKINS[k])skin=k}catch{}
+function setSkin(k){skin=k;try{localStorage.setItem('skin',k)}catch{}
+  let e=document.getElementById('skin');if(!e){e=document.createElement('style');e.id='skin';document.head.append(e)}
+  e.textContent=':root:root{'+Object.entries(SKINS[k]).filter(x=>x[0]!=='n').map(([a,b])=>`--${a}:light-dark(${b})`).join(';')+'}'}
+setSkin(skin);
+</script>
 </head>
 <body>
 <style>
@@ -147,8 +161,21 @@ dialog::backdrop{background:#1c1413a6}
 .kv div{border-top:1px solid var(--line);padding-top:6px}.kv dt{font-size:14px;color:var(--mute)}.kv dd{margin:0;font-size:19px;font-weight:600;line-height:1.25}
 @media(max-width:480px){.kv{grid-template-columns:1fr 1fr}}
 .lg{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 14px}.lg small{display:block;font-size:14px}
+.hrw{display:flex;gap:8px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.hrw .seg button{min-height:40px}
+.say{margin:4px 0 0;line-height:1.45}.say b{font-weight:600}
+.dv{display:grid;grid-template-columns:5.6em minmax(0,1fr) 5.4em;gap:2px 10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.dv b{text-align:right;font-size:18px;font-weight:600}.dv small{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.dv>span:nth-child(2){position:relative;height:16px}.dv>span:nth-child(2)::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--mute)}
+.dv u{position:absolute;top:0;bottom:0;left:50%;border-radius:0 4px 4px 0;background:var(--heat)}.dv u.neg{left:auto;right:50%;border-radius:4px 0 0 4px;background:var(--cool)}
+.tl button{display:grid;grid-template-columns:6.2em minmax(0,1.5fr) minmax(0,1.6fr) 8.6em;gap:4px 16px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:10px 0}
+.tl b{display:block;font-size:18px;font-weight:600;line-height:1.3}.tl small{display:block;font-size:14px;color:var(--mute)}.tl .a{display:block;line-height:1.35;font-weight:500}.tl .y{text-align:right}
+.tl .t{height:14px;background:var(--soft);border-radius:4px}.tl .t u{display:block;height:100%;min-width:4px;border-radius:0 4px 4px 0;background:var(--heat)}
+.tl .ax{display:grid;grid-template-columns:6.2em minmax(0,1.5fr) minmax(0,1.6fr) 8.6em;gap:0 16px;font-size:14px;color:var(--mute);padding-bottom:4px}.tl .ax>span:nth-child(3){position:relative;height:1.5em}.tl .ax i{position:absolute;font-style:normal;white-space:nowrap}.tl .ax>span:last-child{text-align:right}
+@media(hover:hover){.tl button:hover{background:var(--soft)}}
+@media(max-width:820px){.tl .ax{display:none}.tl button{grid-template-columns:5.4em minmax(0,1fr) auto;gap:6px 12px;align-items:start}.tl .t{grid-column:1/-1;grid-row:2;height:8px}.tl span:empty{display:none}}
+.rows small.wd{grid-column:1/-1;text-align:left!important}
+.yc{display:block;width:min(100%,400px);margin:0 auto;border-radius:10px;box-shadow:0 0 0 1px var(--line)}.ck{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 10px}.ck label{display:flex;gap:8px;align-items:center;min-height:44px}.ck input{width:20px;height:20px;accent-color:var(--band)}
 .ch{position:relative;margin:6px 0 14px}.ch svg{display:block;width:100%;height:170px;overflow:visible;touch-action:pan-y}
-.ch text{font-size:13px;fill:var(--mute)}.ch.mk svg{height:230px}.ch .el{fill:var(--ink)}.tip.ml{white-space:pre;line-height:1.4}
+.ch text{font-size:13px;fill:var(--mute)}.ch.mk svg{height:230px}#rl svg{height:200px}.ch.cu svg{height:260px}.ch .el{fill:var(--ink)}.tip.ml{white-space:pre;line-height:1.4}
 .tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .pick{display:grid;gap:10px}.pick button{text-align:left;border:1px solid var(--line);border-radius:10px;background:none;padding:14px 16px}.pick b{display:block;font-size:18px;font-weight:600}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 16px;display:flex;gap:14px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
@@ -167,17 +194,17 @@ button,.wk,.cal,.hero{-webkit-user-select:none;user-select:none;-webkit-touch-ca
 button:active{opacity:.55}
 body .in{padding-inline:16px}
 body .band{background:none}body .top{display:none}
-body .hero{background:var(--band);border-radius:26px;padding:10px 20px 14px;margin-top:8px;gap:10px;color:#fff}
+body .hero{background:var(--band);border-radius:26px;padding:10px 20px 14px;margin-top:8px;gap:10px;color:var(--on)}
 body:not([data-view=calendar]):not([data-view=holdings]) .band{display:none}
-body .mn{margin:0 -14px}body .mn b{font-size:17px;flex:1;min-width:0;order:0}body .mn button{font-size:26px}body .mn .eye{display:none}
+body .mn{margin:0 -14px}body .mn b{font-size:17px;flex:1;min-width:0;order:0}body .mn button{font-size:26px;color:inherit}body .mn .eye{display:none}
 body .big{font-size:46px;letter-spacing:-.025em;margin:0 0 6px}
 .hero p{font-size:15px;opacity:.95}
-.figs div{border-color:#ffffff40}.figs dt{font-size:13px}body .figs dd{font-size:18px;letter-spacing:-.01em}.figs small{font-size:12px}
+.figs div{border-color:color-mix(in srgb,var(--on) 25%,transparent)}.figs dt{font-size:13px}body .figs dd{font-size:18px;letter-spacing:-.01em}.figs small{font-size:12px}
 body #main{padding-bottom:28px}
 body .syn{border:0;padding:12px 4px 0;font-size:13px;line-height:1.35}
 /* 按钮、菜单、分段控件 */
 body .btn{border:0;border-radius:99px;background:var(--fill);min-height:38px;padding:0 16px;font-size:15px;font-weight:500}
-body .btn.pri{background:var(--band);color:#fff;min-height:50px;font-size:17px;font-weight:600}
+body .btn.pri{background:var(--acc);color:#fff;min-height:50px;font-size:17px;font-weight:600}
 .btn:disabled{opacity:.4}
 body .bar{padding-block:16px 0;gap:10px}
 body .bar select{appearance:none;-webkit-appearance:none;border:0;border-radius:99px;min-height:38px;font-size:15px;font-weight:500;color:var(--ink);padding:0 32px 0 16px;text-overflow:ellipsis;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M2 6l3-3.4L8 6M2 10l3 3.4L8 10' fill='none' stroke='%238a8a8e' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 13px center/10px 16px no-repeat,var(--fill)}
@@ -197,7 +224,7 @@ body .wk span{font-size:12px}
 body .c{border-radius:10px;min-height:62px;padding:4px 1px 5px}
 .c i{font-size:12px;padding:0;align-self:center;font-weight:500;min-width:20px;text-align:center;line-height:19px}
 .c b{font-size:12px;letter-spacing:-.045em}.c small{font-size:11px}
-body .c.td i{background:var(--band);color:#fff;border-radius:99px;padding:0;margin:0}
+body .c.td i{background:var(--acc);color:#fff;border-radius:99px;padding:0;margin:0}
 body .c.f{display:flex;justify-content:flex-start}
 body .c.on{box-shadow:0 0 0 2px var(--ink)}
 .dy .n{font-size:34px;letter-spacing:-.02em}.dy p{font-size:15px}
@@ -220,8 +247,7 @@ body .srt{padding:0 0 8px}
 .empty{padding:32px 4px}.empty h2{font-size:28px;font-weight:700}
 /* 子页面：详情和表单，占满整页，由原生导航栏返回 */
 html.sub header,html.sub main{display:none}
-body dialog[open]{display:block;position:static;width:100%;max-width:none;max-height:none;margin:0;border-radius:0;box-shadow:none;background:none;overflow:visible;animation:push .22s ease-out}
-@keyframes push{from{opacity:0}}
+body dialog[open]{display:block;position:static;width:100%;max-width:none;max-height:none;margin:0;border-radius:0;box-shadow:none;background:none;overflow:visible}
 body .dh{position:static;background:none;padding:4px 20px 12px}.dh h2{font-size:28px;font-weight:700;letter-spacing:-.015em;line-height:1.2}.dh button{display:none}
 body .db{padding:0 16px 32px}
 .db .kv{background:var(--bg);border-radius:26px;padding:4px 16px;margin:0 0 16px;gap:0 16px;grid-template-columns:1fr 1fr}
@@ -243,8 +269,26 @@ body .db{padding:0 16px 32px}
 .db .act{gap:10px;margin-top:20px}.db .act .btn{flex:1 1 40%;min-height:46px;font-size:16px}
 .db .act .btn.pri{flex:1 0 100%;min-height:50px}.db .act [data-a=del]{flex:1 0 100%;color:var(--red)}
 .db>.note{padding:0 16px}
+/* 累计曲线、环比、可赎时间轴、滚动年化、年度回顾 */
+body #view #cu{background:none;padding:0;border-radius:0}
+.hrw h2{flex:1 1 auto}.hrw .btn,body .hrw .seg button{min-height:34px}
+#cu .hrw .seg{flex:0 0 132px}.card .hrw{gap:8px}.card .hrw h3{flex:1 0 100%}.card .hrw .seg{flex:1 0 100%}
+.say{font-size:15px}.ch text{font-size:12px}
+.dv{font-size:15px;grid-template-columns:5.2em minmax(0,1fr) 5.2em}.dv b{font-size:16px;letter-spacing:-.02em}.dv small{font-size:13px}
+#view .sec .kv{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;margin:6px 0 4px}#view .kv div{border:0;padding:4px 0}#view .kv dt{font-size:12px}#view .kv dd{font-size:15px;letter-spacing:-.03em}
+.sec h3{font-size:17px;font-weight:600;margin:16px 0 2px}
+.tl button{padding:11px 0}.tl b{font-size:16px;letter-spacing:-.02em}.tl small{font-size:12px}.tl .a{font-size:15px}
+.rows button small.wd{grid-column:1/13!important;line-height:1.4}
+.rows button small:has(+ .wd){grid-column:9/13;text-align:right}
+body .tl button{grid-template-columns:4.7em minmax(0,1fr) auto;gap:6px 8px}
+.db>.card{background:var(--bg);border-radius:26px;padding:14px 16px;margin:0 0 16px}.card .ch{margin-bottom:0}.card small.mu{margin:10px 0 0!important;font-size:13px!important}
+.ck input{accent-color:var(--acc)}
+.sk{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--bg);border-radius:26px;padding:14px 10px;margin:16px 0 0}.sk button{border:0;background:none;padding:4px 0;font-size:14px;display:grid;justify-items:center;gap:7px;color:var(--mute)}
+.sk i{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px #0000000d}.sk [aria-pressed=true]{color:var(--ink);font-weight:600}.sk [aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--acc)}
+.ck{background:var(--bg);border-radius:26px;padding:4px 16px;margin:0 0 16px;font-size:16px}.ck select{border:0;background:none}
+.yc{border-radius:20px;box-shadow:none;width:100%;aspect-ratio:3/4}
 /* 这些控件由 App 用系统原生控件盖在同一位置，网页只留位置；没接上时仍显示网页版 */
-html.nat :is(.syn .btn,.bar .btn,.bar select,.seg,.db>.act .btn,.empty .btn){visibility:hidden}
+html.nat :is(.syn .btn,.bar .btn,.bar select,.hrw .btn,.seg,.db>.act .btn,.empty .btn){visibility:hidden}
 body .syn .btn,body .bar .btn{min-height:40px}body .bar select{min-height:44px}body .seg button{min-height:36px}
 body #toast{bottom:16px;width:max-content;border-radius:99px;padding:11px 20px;font-size:15px;background:light-dark(#2c2c2e,#3a3a3c);color:#fff}
 </style>
@@ -265,7 +309,7 @@ const db={doc:p=>({set:async d=>{await native('put',{name:key(p),json:JSON.strin
 const desk={childProcess:true,permissions:{state:async()=>'granted'},
   cmb:async(path,b)=>JSON.parse(await(/prd-info/.test(path)?native('info',{code:b.prdCode}):native('nav',{code:b.prdCode,type:b.datTyp}))),
   curves:async(a,b)=>Uint8Array.from(atob(await native('curves',{a,b})),c=>c.charCodeAt(0))};
-const down={save:o=>native('share',{filename:o.filename,text:o.data})};
+const down={save:o=>/^data:image\/png;base64,/.test(o.data)?native('shareImage',{filename:o.filename,base64:o.data.slice(o.data.indexOf(',')+1)}):native('share',{filename:o.filename,text:o.data})};
 let first;
 window.claude={use:async n=>n==='db'?(first||=load().then(()=>db,()=>null)):n==='desktop'?desk:n==='downloads'?down:null};
 }
@@ -395,6 +439,47 @@ function rateSens(pts,rows){
   const c={k:'3年信用债',...fit(r=>r.c?.[3])},g={k:'10年国债',...fit(r=>r.g?.[6])},b=(c.r2||0)>=(g.r2||0)?c:g;
   return b.n<20?{n:b.n,few:1}:b.r2>=.2&&b.D>0?b:{n:b.n,flat:1};
 }
+// 某天持有的本金：当天之前买入、当天还没赎回的部分
+const capOn=(list,d)=>list.reduce((t,c)=>t+c.pieces.reduce((s,x)=>s+(x.bd<d&&(!x.ed||x.ed>=d)?x.base*x.sh:0),0),0);
+const firstBuy=list=>list.flatMap(c=>c.pieces.map(x=>x.bd)).sort()[0]||'9';
+// 从 a 到 b 逐日累计：g 是金额；w 是每持有 1 万元累计赚多少（每天的收益除以当天全部本金，再相加）
+function cumR(D,list,a,b){
+  const o=[];let g=0,w=0;for(let d=a>firstBuy(list)?a:firstBuy(list);d<=b;d=addD(d,1)){const x=D.get(d);if(x){g+=x.g;const k=capOn(list,d)||x.cap;if(k)w+=x.g/k*1e4}o.push({d,g,w})}return o;
+}
+const mEnd=ym=>addD(addD(ym+'-28',4).slice(0,7)+'-01',-1),mPrev=ym=>addD(ym+'-01',-1).slice(0,7);
+function sumR(D,a,b){const o={g:0,cd:0,by:{}};for(const[d,x]of D)if(d>=a&&d<=b){o.g+=x.g;o.cd+=x.cd;for(const[k,v]of Object.entries(x.by))o.by[k]=(o.by[k]||0)+v.g}return o}
+// 环比拆解：收益 = 本金天数 × 日均收益率，两项各取前后均值作权重，加起来正好等于总变化
+function drive(p,q){
+  const a=p.cd?p.g/p.cd:0,b=q.cd?q.g/q.cd:0;
+  return{all:q.g-p.g,cap:(q.cd-p.cd)*(a+b)/2,rate:(b-a)*(p.cd+q.cd)/2,by:[...new Set([...Object.keys(p.by),...Object.keys(q.by)])].map(k=>({k,x:(q.by[k]||0)-(p.by[k]||0)})).sort((m,n)=>Math.abs(n.x)-Math.abs(m.x))};
+}
+// 滚动年化：每个净值日和 k 天前相比，折成年化（%）
+function rollAnn(pts,k){
+  const o=[];let j=0;for(const x of pts){const t=addD(x.d,-k);while(j+1<pts.length&&pts[j+1].d<=t)j++;if(pts[j].d>t)continue;const n=gapD(pts[j].d,x.d);if(n<=k+12)o.push({d:x.d,v:(x.v/pts[j].v-1)*365/n*100})}return o;
+}
+// 全部赎回之后，这只产品自己又走了多少
+function afterSell(c){
+  if(c.open||c.est||!c.X.length)return null;const s=c.X[c.X.length-1].d,b=[...c.pts].reverse().find(x=>x.d<=s);if(!b||!c.last)return null;
+  const n=gapD(b.d,c.last.d);return n<7?{few:1,n,from:b.d}:{n,from:b.d,to:c.last.d,y:(c.last.v/b.v-1)*365/n*100,held:c.wanAll==null?null:c.wanAll*3.65};
+}
+// 每笔买入的可赎日。填过「最近可赎日」的用在最早一笔上，其余按买入日加最短持有天数推算，遇休市顺延
+function dues(c){
+  const p=c.p,f=c.est?'':c.pts[0]?.d||'',L=[...c.pieces.filter(x=>!x.ed).map(x=>({bd:x.bd,val:c.last&&x.bd<c.last.d?x.sh*c.last.v:x.base*x.sh})),...c.L.filter(l=>l.wait).map(l=>({bd:l.d,val:l.amt,wait:1}))].sort((a,b)=>a.bd<b.bd?-1:1),m=new Map();
+  for(const x of L){let d='',ap=0;
+    if(p.term>1){d=addD(f>x.bd?f:x.bd,p.term);if(!isTD(d))d=addT(d,1);ap=1}
+    if(p.redeem&&x.bd===L[0].bd&&(!d||Math.abs(gapD(d,p.redeem))<=12)){d=p.redeem;ap=0}
+    const y=m.get(d);if(y){y.val+=x.val;y.wait=y.wait||x.wait}else m.set(d,{c,d,ap,...x})}
+  return[...m.values()];
+}
+function yearStat(list,D,Y){
+  const ds=[...D.keys()].filter(d=>d.startsWith(Y)).sort();if(!ds.length)return null;
+  const by={},ms={};let g=0,cd=0,pos=0,run=0,top=0,best=ds[0],worst=ds[0];
+  for(const d of ds){const x=D.get(d);g+=x.g;cd+=x.cd;if(x.g>=.005){pos++;top=Math.max(top,++run)}else run=0;if(x.g>D.get(best).g)best=d;if(x.g<D.get(worst).g)worst=d;const m=ms[d.slice(0,7)]||(ms[d.slice(0,7)]={g:0,cd:0});m.g+=x.g;m.cd+=x.cd;
+    for(const[k,v]of Object.entries(x.by)){const b=by[k]||(by[k]={k,g:0,cd:0,n:0});b.g+=v.g;b.cd+=v.cd;b.n+=v.n}}
+  const P=Object.values(by),inY=x=>x.d.startsWith(Y);
+  return{ds,g,cd,pos,run:top,best,worst,ms,most:[...P].sort((a,b)=>b.g-a.g)[0],high:P.filter(b=>b.n>=14&&b.cd).sort((a,b)=>b.g/b.cd-a.g/a.cd)[0],
+    buy:list.filter(c=>c.L.some(inY)).length,sell:list.filter(c=>!c.open&&c.X.length&&inY(c.X[c.X.length-1])).length,cum:cumR(D,list,Y+'-01-01',ds[ds.length-1])};
+}
 /*ENGINE-END*/
 </script>
 
@@ -409,8 +494,8 @@ const md=d=>`${+d.slice(5,7)}月${+d.slice(8,10)}日`,nid=()=>Date.now().toStrin
 const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const VIEWS=['calendar','holdings','records','insight'];
 const SRT=()=>{try{const x=JSON.parse(ls.get('srt')||'{}');return x&&typeof x==='object'?x:{}}catch{return{}}};
-const S={P:{},N:{},M:{},K:{},Q:{},srt:SRT(),win:30,got:{},view:'calendar',ym:today().slice(0,7),sel:null,mode:['spread','pub'].includes(ls.get('mode'))?ls.get('mode'):'nav',flt:ls.get('flt')||'all',C:[],msg:'',busy:false,hide:ls.get('hide')==='1'};
-let db=null,desk=null,dl=null,inst=null,form=null;
+const S={P:{},N:{},M:{},K:{},Q:{},srt:SRT(),win:30,got:{},view:'calendar',ym:today().slice(0,7),sel:null,mode:['spread','pub'].includes(ls.get('mode'))?ls.get('mode'):'nav',flt:ls.get('flt')||'all',C:[],msg:'',busy:false,hide:ls.get('hide')==='1',cu:ls.get('cu')==='w'?'w':'g',rw:0};
+let db=null,desk=null,dl=null,smp=null,ai=null,inst=null,form=null;
 
 // 隐藏金额：hm 用于金额和份额，wf 用于万收
 const hm=(x,n)=>S.hide?'••••':fmt(x,n),wf=x=>x==null||!isFinite(x)?'—':(x<=-.005?'−':'')+fmt(Math.abs(x)),yr=x=>x==null||!isFinite(x)?'—':wf(x*3.65)+'%';
@@ -471,8 +556,9 @@ function vCal(){
   <div class="two"><div><div class="wk">${[...'一二三四五六日'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cal">${cells}</div>
   <p class="note">${H?'每格是当天的日万收：每 1 万元当天赚多少。':'每格上面是当天收益（元），下面是日万收：每 1 万元当天赚多少。'}${S.mode==='pub'?'T+1 产品算前一个交易日的净值收益，T+2 产品算前两个交易日的。点产品可以改 T+1 或 T+2。':S.mode==='nav'?'周末的收益随周一的净值公布，全部算在周一。':'周末和节假日的收益已平均分到每一天。'}${star?'带 * 的日期还有产品没公布净值。':''}</p></div>
   <div class="dy" id="dy"></div></div>
-  <div class="sec"><h2>${H?'每月日均万收':'每月收益'}</h2>${mk.map(k=>`<button class="mb" data-ym="${k}"><span>${k.slice(0,4)}.${k.slice(5)}</span><span><u class="${ms[k].g<0?'neg':''}" style="width:${Math.max(1,Math.abs(vm(ms[k]))/mm*100)}%"></u></span><span>${H?`<b>${wf(wan(ms[k]))}</b> <span class="mu">年化 ${yr(wan(ms[k]))}</span>`:`<b>${sg(ms[k].g)}</b> <span class="mu">万收 ${wf(wan(ms[k]))}</span>`}</span></button>`).join('')||'<p class="note">还没有收益记录。</p>'}</div>`;
-  $('flt').value=S.flt;day(D,L);
+  <div class="two sec" id="cu"></div>
+  <div class="sec"><div class="hrw"><h2>${H?'每月日均万收':'每月收益'}</h2>${mk.length?`<button class="btn" data-a="year">${mk[0].slice(0,4)} 年度回顾</button>`:''}</div>${mk.map(k=>`<button class="mb" data-ym="${k}"><span>${k.slice(0,4)}.${k.slice(5)}</span><span><u class="${ms[k].g<0?'neg':''}" style="width:${Math.max(1,Math.abs(vm(ms[k]))/mm*100)}%"></u></span><span>${H?`<b>${wf(wan(ms[k]))}</b> <span class="mu">年化 ${yr(wan(ms[k]))}</span>`:`<b>${sg(ms[k].g)}</b> <span class="mu">万收 ${wf(wan(ms[k]))}</span>`}</span></button>`).join('')||'<p class="note">还没有收益记录。</p>'}</div>`;
+  $('flt').value=S.flt;day(D,L);cumV(D,L);
 }
 function day(D,L){
   const d=S.sel,x=D.get(d),w='日一二三四五六'[new Date(ts(d)).getUTCDay()];
@@ -482,6 +568,99 @@ function day(D,L){
   $('dy').innerHTML=`<h2>${md(d)} 周${w}</h2>${x&&S.hide?`<div class="n ${cl(wd(x))}">${wf(wd(x))}</div><p style="margin:2px 0 0">日万收，折年化 ${yr(wan(x))}${pt}</p>`:x?`<div class="n ${cl(x.g)}">${sg(x.g)}</div><p style="margin:2px 0 0">日万收 ${wf(wd(x))}，折年化 ${yr(wan(x))}<br><span class="mu">计息本金 ${fmt(x.cap)}</span>${pt}</p>`:`<p class="mu">${d>today()?'还没到这一天。':late.length&&dow&&dow<6?'这天的净值还没公布。':'这天没有公布净值，收益会计入下一个净值日。'}</p>`}
   <ul class="rows">${rows.map(([id,b])=>`<li><button data-p="${esc(id)}"><span class="a">${esc(nm({p:S.P[id],id}))} ${b.est?'<span class="tag">估算</span>':''}${tg(lg(id))}</span><span class="b ${cl(S.hide?wd(b):b.g)}">${S.hide?wf(wd(b)):sg(b.g)}</span><small>${b.est?'按买卖价差平均':`${pb?b.to.slice(5)+' ':''}净值 ${nf(b.pv)} → ${nf(b.v)}`}${b.n>1?`，${b.n} 天`:''}</small><small>${S.hide?`年化 ${yr(wan(b))}`:`万收 ${wf(wd(b))}`}</small></button></li>`).join('')}
   ${late.length&&(x||(dow&&dow<6))?late.map(c=>`<li><div class="r"><span class="a mu">${esc(nm(c))}${tg(c.lag)}</span><span class="mu">待公布</span></div></li>`).join(''):''}</ul>`;
+}
+// ---------- 当月累计曲线和环比
+const mn=k=>+k.slice(5,7)+'月',ink=k=>`color-mix(in oklab,var(--ink) ${k}%,var(--bg))`;
+const ticks=(lo,hi,n=4)=>{const s=(hi-lo)/n||1,p=10**Math.floor(Math.log10(s)),k=[1,2,2.5,5,10].find(x=>x*p>=s)*p,o=[];for(let v=Math.floor(lo/k+1e-9)*k;v<=hi+k*.999;v+=k)o.push(+v.toFixed(8));return o};
+// 通用折线：lines=[{t,p:[[x,v]],c,w,end}]，vl=[{x,t}] 是竖线
+function plot(box,{H,x0,x1,lines,yf,xt,tip,vl=[],pr=14,lab}){
+  const W=box.clientWidth||400,vs=lines.flatMap(l=>l.p.map(q=>q[1])),T=ticks(Math.min(0,...vs),Math.max(0,...vs)),lo=T[0],hi=T[T.length-1],pt=vl.length?24:14,pb=24,pl=12+Math.max(...T.map(v=>yf(v).length))*7,X=x=>pl+(x-x0)/((x1-x0)||1)*(W-pl-pr),Y=v=>pt+(hi-v)/((hi-lo)||1)*(H-pt-pb);
+  const E=lines.filter(l=>l.end).map(l=>{const q=l.p[l.p.length-1];return{l,x:X(q[0]),y:Y(q[1]),o:Y(q[1])}}),R=E.filter(e=>!e.l.top).sort((a,b)=>a.y-b.y);for(let i=1;i<R.length;i++)R[i].y=Math.max(R[i].y,R[i-1].y+17);const ov=R.length?R[R.length-1].y-(H-pb):0;if(ov>0)for(let i=R.length-1;i>=0;i--)R[i].y=Math.min(R[i].y,H-pb-(R.length-1-i)*17);
+  let px=-99;
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(lab)}">${T.map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${v===0&&lo<0?'mute':'line'})"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end">${yf(v)}</text>`).join('')}
+  ${vl.map(q=>{const x=X(q.x),s=x-px>34;if(s)px=x;return`<line x1="${x}" x2="${x}" y1="${pt-4}" y2="${H-pb}" stroke="var(--ink)"/>${s?`<text class="el" x="${Math.min(x,W-pr)}" y="${pt-9}" text-anchor="${x>W-pr-16?'end':x<pl+16?'start':'middle'}">${q.t}</text>`:''}`}).join('')}
+  ${lines.map(l=>`<path d="M${l.p.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L')}" fill="none" stroke="${l.c}" stroke-width="${l.w||2}" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}
+  ${E.map(e=>`${e.l.top?'':Math.abs(e.y-e.o)>5?`<path d="M${e.x+5} ${e.o}L${e.x+11} ${e.y}" stroke="var(--mute)" fill="none"/>`:''}<circle cx="${e.x}" cy="${e.o}" r="${e.l.w>2?5:4}" fill="${e.l.c}" stroke="var(--bg)" stroke-width="2"/>${e.l.top?`<text class="el" style="font-size:15px;font-weight:600" x="${Math.max(pl+4,Math.min(e.x+4,W-pr))}" y="${Math.max(12,e.o-11)}" text-anchor="${e.x<pl+80?'start':'end'}">${e.l.end}</text>`:`<text class="el" x="${e.x+13}" y="${e.y+4}">${e.l.end}</text>`}`).join('')}
+  ${xt.map(q=>`<text x="${X(q[0])}" y="${H-5}" text-anchor="${q[2]||'middle'}">${q[1]}</text>`).join('')}<line class="cx" y1="${pt}" y2="${H-pb}" stroke="var(--mute)" visibility="hidden"/></svg><div class="tip ml" hidden></div>`;
+  const tp=box.querySelector('.tip'),cx=box.querySelector('.cx'),sv=box.querySelector('svg');
+  sv.onpointermove=sv.onpointerdown=e=>{const r=tip(x0+(e.clientX-sv.getBoundingClientRect().left-pl)/(W-pl-pr)*(x1-x0));if(!r)return;const x=X(r[0]);cx.setAttribute('x1',x);cx.setAttribute('x2',x);cx.setAttribute('visibility','visible');tp.hidden=false;tp.textContent=r[1];const w=tp.offsetWidth;tp.style.left=(x+w+12>W?Math.max(0,x-w-10):x+10)+'px'};
+  sv.onpointerleave=()=>{tp.hidden=true;cx.setAttribute('visibility','hidden')};
+}
+function cumV(D,L){
+  const box=$('cu'),H=S.hide,k=H?'w':S.cu,ld=[...D.keys()].filter(d=>d<=today()).sort().pop(),fb=firstBuy(L),ym=S.ym;if(!ld||ym>ld.slice(0,7)||mEnd(ym)<=fb)return void(box.hidden=true);
+  const cur=ld.startsWith(ym),b=cur?ld:mEnd(ym),n=+b.slice(8),A=cumR(D,L,ym+'-01',b),v=A[A.length-1]?.[k]??0,F=x=>k==='w'?wf(x):sg(x),prev=[];
+  for(let m=mPrev(ym);prev.length<3&&mEnd(m)>fb;m=mPrev(m))prev.push({m,p:cumR(D,L,m+'-01',mEnd(m))});
+  const at=(p,d)=>{const q=p.filter(x=>+x.d.slice(8)<=d);return q.length?q[q.length-1][k]:null};
+  const cmp=prev.filter(q=>at(q.p,n)!=null).slice(0,2).map(q=>{const x=v-at(q.p,n);return`比 ${mn(q.m)}${cur?'同期':''}${z(x)<0?'少':'多'} <b>${fmt(Math.abs(x))}</b>`});
+  const pm=prev[0]?.m,pe=pm&&mEnd(pm),pb=pm&&(cur?`${pm}-${pad(Math.min(n,+pe.slice(8)))}`:pe);let R='';
+  if(pm&&pb>fb){
+    const p=sumR(D,pm+'-01',pb),q=sumR(D,ym+'-01',b),r=drive(p,q),mx=Math.max(Math.abs(r.cap),Math.abs(r.rate),1e-9),pc=x=>Math.abs(p.g)<.01?'—':sg(x/Math.abs(p.g)*100,0)+'%',V=H?pc:x=>sg(x);
+    const days=(a,e)=>gapD(a>fb?a:fb,e)+(a>fb?1:0),c0=p.cd/Math.max(1,days(pm+'-01',pb)),c1=q.cd/Math.max(1,days(ym+'-01',b));
+    const bar=(t,x,s)=>`<div class="dv"><span>${t}</span><span><u class="${x<0?'neg':''}" style="width:${(Math.abs(x)/mx*49).toFixed(1)}%"></u></span><b class="${cl(x)}">${V(x)}</b><small>${s}</small></div>`;
+    R=`<div><h2>比 ${mn(pm)}${cur?'同期':''}${z(r.all)<0?'少赚':'多赚'}${H?` ${pc(Math.abs(r.all)).replace('+','')}`:` ${fmt(Math.abs(r.all))} 元`}</h2><p class="mu say">拆成两部分，加起来就是总变化。${H?`百分比都以 ${mn(pm)}${cur?'同期':''}收益为基数。`:''}</p><div style="margin-top:8px">
+    ${bar(days(pm+'-01',pb)===days(ym+'-01',b)?'本金变化':'本金和天数',r.cap,H?`日均本金${c0?` ${sg((c1/c0-1)*100,0)}%`:'—'}`:`日均本金 ${fmt(c0,0)} → ${fmt(c1,0)} 元`)}${bar('收益率变化',r.rate,`日均万收 ${wf(wan(p))} → ${wf(wan(q))}`)}</div>
+    ${S.C.some(c=>c.id===S.flt)?'':`<h3 style="font-size:16px;font-weight:600;margin:12px 0 0">变化最大的产品</h3><ul class="rows" style="margin-top:4px">${r.by.slice(0,4).filter(x=>Math.abs(x.x)>=.005).map(x=>`<li><button data-p="${esc(x.k)}"><span class="a">${esc(nm({p:S.P[x.k],id:x.k}))}</span><span class="b ${cl(x.x)}">${V(x.x)}</span></button></li>`).join('')}</ul>`}</div>`}
+  box.innerHTML=`<div><div class="hrw"><h2>${mn(ym)}累计${k==='w'?'万收':'收益'}</h2>${H?'':`<div class="seg" role="group" aria-label="累计口径"><button data-c="g" aria-pressed="${k==='g'}">金额</button><button data-c="w" aria-pressed="${k==='w'}">万收</button></div>`}</div>
+  <p class="say">${cur?`到 ${n} 号`:'全月'}累计 <b>${F(v)}</b>${k==='w'?'':' 元'}${cmp.length?'，'+cmp.join('，'):''}</p><div class="ch cu" id="cum"></div><p class="note" style="margin:0">${k==='w'?'每持有 1 万元，从 1 号起累计赚了多少。去掉了本金多少的影响，适合比月份。':'本金在变，想公平地比月份，切到「万收」。'}</p></div>${R}`;
+  box.hidden=false;if(!A.length)return;
+  const xy=p=>p.map(x=>[+x.d.slice(8),x[k]]),pf=x=>k==='w'?fmt(x,Math.abs(x)<10&&x%1?1:0):fmt(x,x%1?1:0),lines=[...prev.map((q,i)=>({t:mn(q.m),m:q.p,p:xy(q.p),c:ink([72,50,34][i]),end:`${mn(q.m)} ${fmt(q.p[q.p.length-1][k],k==='w'?1:0)}`})).reverse(),{t:mn(ym),m:A,p:xy(A),c:'var(--s1)',w:3,top:1,end:`${mn(ym)} ${fmt(v,k==='w'?1:0)}`}];
+  plot($('cum'),{H:260,x0:1,x1:31,lines,yf:pf,pr:prev.length?84:14,xt:[1,8,15,22,31].map(x=>[x,x===1?'1 号':String(x)]),lab:`${mn(ym)}累计${F(v)}`,
+    tip:x=>{const d=Math.max(1,Math.min(31,Math.round(x))),q=[...lines].reverse().map(l=>[l.t,l.m.find(y=>+y.d.slice(8)===d)]).filter(y=>y[1]);return q.length?[d,`${d} 号`+q.map(y=>`\n${y[0]} ${F(y[1][k])}`).join('')]:null}});
+}
+// ---------- 滚动年化（产品详情）
+const rwOf=c=>S.rw||([30,7].find(k=>rollAnn(c.pts,k).length>4)??30);
+function roll(c){
+  const box=$('rl');if(!box)return;const k=rwOf(c),P=rollAnn(c.pts,k),t0=ts(c.pts[0].d),t1=ts(c.last.d),h=$('rh');dlg.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===k));
+  if(P.length<2){box.innerHTML='';h.textContent=`净值还不满 ${k} 天，画不出来。`;return}
+  const a=P[0],b=P[P.length-1],f=x=>(x<=-.005?'−':'')+fmt(Math.abs(x))+'%';h.innerHTML=`有记录的最早 ${k} 天 <b>${f(a.v)}</b>，最近 ${k} 天 <b>${f(b.v)}</b>`;
+  const cp=d=>Math.max(t0,Math.min(t1,ts(d))),vl=[...c.L.map(l=>({x:cp(l.wait?l.d:l.bd),t:'买入'})),...c.X.map(l=>({x:cp(l.d),t:'赎回'}))].sort((p,q)=>p.x-q.x);
+  plot(box,{H:200,x0:t0,x1:t1,vl,yf:v=>fmt(v,v%1?1:0)+'%',lines:[{p:P.map(q=>[ts(q.d),q.v]),c:'var(--s1)',end:' '}],xt:[[t0,c.pts[0].d,'start'],[t1,c.last.d,'end']],lab:`滚动${k}天年化，从 ${f(a.v)} 到 ${f(b.v)}`,
+    tip:x=>{const q=P.reduce((m,y)=>Math.abs(ts(y.d)-x)<Math.abs(ts(m.d)-x)?y:m);return[ts(q.d),`${q.d}\n前 ${k} 天年化 ${f(q.v)}`]}});
+}
+// ---------- 可赎时间轴
+function vDue(o){
+  const T=today(),A=o.flatMap(dues),R=A.filter(x=>!x.d||x.d<=T),W=A.filter(x=>x.d>T).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:b.val-a.val);if(!W.length)return'';
+  const sum=L=>L.reduce((t,x)=>t+x.val,0),tot=sum(A),end=W[W.length-1].d,N=Math.max(gapD(T,end),14),H=S.hide,v=x=>H?fmt(tot?x/tot*100:0,1)+'%':fmt(x),n30=W.filter(x=>gapD(T,x.d)<=30);
+  const y=c=>{const a=c.est?null:navStats(c.pts).a30;return`<span class="y"><b>${a==null?'—':wf(a)+'%'}</b><small>持有以来 ${yr(c.wan)}</small></span>`};
+  const tk=[];for(let m=mPrev(addD(T.slice(0,7)+'-01',62));m+'-01'<=end;m=addD(m+'-01',32).slice(0,7))tk.push([m,gapD(T,m+'-01')/N*100]);const step=Math.ceil(tk.length/6);
+  const row=(x,d,s,b)=>`<button data-p="${esc(x.c.id)}"><span><b>${d}</b><small>${s}</small></span><span><span class="a">${esc(nm(x.c))}</span><small>${H?`占 ${v(x.val)}`:v(x.val)+' 元'}${x.wait?'，含确认中':''}</small></span>${b}${y(x.c)}</button>`;
+  return`<div class="sec"><h2>什么时候能赎</h2><dl class="kv" style="margin-bottom:12px"><div><dt>现在能赎</dt><dd>${v(sum(R))}</dd></div><div><dt>30 天内到期</dt><dd>${v(sum(n30))}</dd></div><div><dt>30 天以后</dt><dd>${v(sum(W)-sum(n30))}</dd></div></dl>
+  <div class="tl"><div class="ax"><span></span><span></span><span><i style="left:0">今天</i>${tk.filter((t,i)=>i%step===0&&t[1]>12&&t[1]<94).map(t=>`<i style="left:${t[1].toFixed(1)}%">${mn(t[0])}</i>`).join('')}</span><span>近 30 天年化</span></div>
+  ${W.map(x=>{const n=gapD(T,x.d);return row(x,md(x.d),`${x.ap?'约 ':''}${n} 天后`,`<span class="t"><u style="width:${(n/N*100).toFixed(1)}%"></u></span>`)}).join('')}</div>
+  ${R.length?`<h3>现在就能赎</h3><div class="tl">${R.sort((a,b)=>b.val-a.val).map(x=>row(x,x.d?'已可赎':'每日',x.d?`${md(x.d)}起`:'可赎','<span></span>')).join('')}</div>`:''}
+  <p class="note">分几笔买的，按每笔各算。「约」是由买入日和最短持有天数推算的，以招行显示为准。右边是近 30 天年化，净值不满 30 天的显示「—」。</p></div>`;
+}
+// ---------- 年度回顾卡：画成 3:4 图片，屏幕上看到的就是存下来的
+let card=null;
+async function year(Y){
+  const L=main(),D=daily(L,S.mode),Ys=[...new Set([...D.keys()].map(d=>d.slice(0,4)))].sort().reverse();if(!Ys.length)return;Y=Y||(Ys.includes(S.ym.slice(0,4))?S.ym.slice(0,4):Ys[0]);
+  card={Y,amt:card?.amt??!S.hide,name:card?.name??true};if(S.hide)card.amt=false;
+  show(`${Y} 年度回顾`,`<div class="ck">${Ys.length>1?`<label>年份 <select id="yy" style="min-height:40px">${Ys.map(y=>`<option ${y===Y?'selected':''}>${y}</option>`).join('')}</select></label>`:''}<label><input type="checkbox" id="ya" ${card.amt?'checked':''}>显示金额</label><label><input type="checkbox" id="yn" ${card.name?'checked':''}>显示产品名</label></div><img class="yc" id="yi" alt="${Y} 年度回顾"><div class="act" style="justify-content:center">${dl?'<button class="btn pri" data-a="ysave">存到相册或分享</button>':'<span class="mu">长按或右键图片可以保存</span>'}</div>`);
+  const go=async()=>{card.amt=$('ya').checked;card.name=$('yn').checked;const c=await drawCard(yearStat(L,D,Y),D,card),i=$('yi');if(!i)return;card.cv=c;i.src=c.toDataURL('image/png')};
+  $('ya').onchange=$('yn').onchange=go;if($('yy'))$('yy').onchange=e=>year(e.target.value);await go();
+}
+async function drawCard(s,D,o){
+  const FF='-apple-system,"PingFang SC","Noto Sans SC","Noto Sans CJK SC",sans-serif';
+  const W=1080,HH=1440,ON=SKINS[skin].on[0],c=document.createElement('canvas');c.width=W;c.height=HH;const x=c.getContext('2d'),M=72,t=(str,X,Y,sz,w=400,col=ON,al='left')=>{x.font=`${w} ${sz}px ${FF}`;x.fillStyle=col;x.textAlign=al;x.fillText(str,X,Y);return x.measureText(str).width};
+  const fit=(str,sz,w,max)=>{x.font=`${w} ${sz}px ${FF}`;if(x.measureText(str).width<=max)return str;while(str&&x.measureText(str+'…').width>max)str=str.slice(0,-1);return str+'…'};
+  const A=o.amt,k=A?'g':'w',ld=s.ds[s.ds.length-1],fd=s.cum[0]?.d||s.ds[0],w=wan(s),R=SKINS[skin].band[0],K='#1c1413',G='#6d5d5a',RB=836;
+  x.fillStyle='#fff';x.fillRect(0,0,W,HH);x.fillStyle=R;x.fillRect(0,0,W,RB);
+  t(`我的 ${o.Y} 理财账`,M,112,44,600);t(`${md(fd)} 至 ${md(ld)}`,W-M,112,34,400,ON+'d9','right');
+  let big=A?sg(s.g):wf(w),bs=190;x.font=`700 ${bs}px ${FF}`;while(x.measureText(big).width>W-2*M-(A?80:0))x.font=`700 ${bs-=6}px ${FF}`;const bw=t(big,M-6,300,bs,700);if(A)t('元',M+bw+10,300,48,400);
+  t(A?`日均万收 ${wf(w)}，折年化 ${yr(w)}`:`日均万收，折年化 ${yr(w)}`,M,366,38,400,ON+'f0');
+  // 累计曲线
+  const P=s.cum,x0=M,x1=W-M,y0=770,y1=440,hi=Math.max(...P.map(p=>p[k]),1e-6),lo=Math.min(0,...P.map(p=>p[k])),X=i=>x0+i/Math.max(1,P.length-1)*(x1-x0),Y=v=>y0-(v-lo)/(hi-lo)*(y0-y1);
+  x.beginPath();P.forEach((p,i)=>x[i?'lineTo':'moveTo'](X(i),Y(p[k])));x.lineTo(x1,y0);x.lineTo(x0,y0);x.closePath();x.fillStyle=ON+'26';x.fill();
+  x.beginPath();P.forEach((p,i)=>x[i?'lineTo':'moveTo'](X(i),Y(p[k])));x.strokeStyle=ON;x.lineWidth=6;x.lineJoin=x.lineCap='round';x.stroke();x.beginPath();x.arc(x1,Y(P[P.length-1][k]),12,0,7);x.fillStyle=ON;x.fill();
+  x.fillStyle=ON+'80';x.fillRect(x0,y0,x1-x0,2);let lx=-99;P.forEach((p,i)=>{if(i===0||p.d.endsWith('-01')){const q=X(i);if(q-lx<70||q>x1-50)return;if(i&&lx<0)lx=q;x.fillRect(q,y0,2,10);t(+p.d.slice(5,7)+'月',q,y0+44,28,400,ON+'d9');lx=q}});
+  t(A?'累计收益':'每持有 1 万元累计赚',x0,y1-14,28,400,ON+'d9');
+  // 三个数
+  [['赚钱的日子',`${s.pos} / ${s.ds.length}`,'天'],['最长连续赚钱',String(s.run),'天'],['买过 / 已赎回',`${s.buy} / ${s.sell}`,'只']].forEach(([a,b,u],i)=>{const q=M+i*318;t(a,q,896,30,400,G);const n=t(b,q,960,60,700,K);t(u,q+n+8,960,30,400,G)});
+  const day=d=>A?sg(D.get(d).g)+' 元':'日万收 '+wf(wd(D.get(d))),pn=b=>o.name?nm({p:S.P[b.k],id:b.k}):'（产品名已隐藏）';
+  const rows=[['最好的一天',md(s.best),day(s.best)],['最差的一天',md(s.worst),day(s.worst)]];if(s.most)rows.push(['赚得最多',pn(s.most),A?sg(s.most.g)+' 元':`占 ${fmt(s.g?s.most.g/s.g*100:0,0)}%`]);if(s.high)rows.push(['年化最高',pn(s.high),yr(wan(s.high))]);
+  rows.forEach(([a,b,v],i)=>{const y=1062+i*82;x.fillStyle='#e9dedb';x.fillRect(M,y-54,W-2*M,2);t(a,M,y,32,400,G);const n=t(v,W-M,y,36,600,K,'right');t(fit(b,34,400,W-2*M-200-n-24),M+200,y,34,400,K)});
+  t(`${{nav:'按净值日记账',pub:'按公布日记账',spread:'收益摊到每天'}[S.mode]}，天数只算有净值的日子，年化最高只看有 14 天以上净值的产品`,M,1398,24,400,G);
+  return c;
 }
 // 最近可赎日：填过就用填的；没填就按最早一笔仍持有的买入加最短持有天数推算（遇周末顺延）
 function rdOf(c){
@@ -513,12 +692,17 @@ function hrow(c,tot,mx){
     rd:()=>K('rd','rd',`<b>${r?esc(r.d.slice(2).replace(/-/g,'.')):c.sh?'每日':'—'}</b><small>${r?r.d<=today()?'已可赎':(r.ap?'约 ':'')+gapD(today(),r.d)+' 天后':c.sh?'可赎':'确认后起算'}</small>`)};
   return`<button class="hd" data-p="${esc(c.id)}"><span><span class="a">${esc(nm(c))}</span><small>${c.p.code?esc(c.p.code)+(c.est?'':`　T+${c.lag}`):'<span class="up">缺产品代码，收益为估算</span>'}${c.wait&&(S.hide||!only)?S.hide?'　有买入确认中':`　确认中 ${fmt(c.wait)}`:''}</small></span>${cols().slice(1).map(k=>T[k]()).join('')}</button>`;
 }
+const pct=x=>x==null?'—':(x<=-.005?'−':'')+fmt(Math.abs(x))+'%';
+function aft(L){const R=L.map(afterSell).filter(a=>a&&!a.few&&a.n>=20&&a.held!=null),n=R.filter(a=>a.y<a.held).length;return R.length?`<p class="say">赎回满 20 天的有 ${R.length} 只，其中 <b>${n} 只</b>后来的年化比你持有时低。</p>`:''}
+function aft1(c){const a=afterSell(c);if(!a)return'';if(a.few)return`<small class="wd">赎回后净值还不满 7 天，先不比</small>`;
+  const x=sumR(daily(main(),'nav'),addD(a.from,1),a.to);return`<small class="wd">赎回后 ${a.n} 天，它的年化 <b style="color:var(--ink)">${pct(a.y)}</b>，你持有时 ${pct(a.held)}，同期你的持仓 ${yr(wan(x))}</small>`}
 function vHold(){
   const H=S.hide,o0=open(),tot=o0.reduce((t,c)=>t+amtOf(c),0),mx=Math.max(0,...o0.map(amtOf)),o=sorted(o0),s=srt(),sm=S.C.filter(small),cl0=main().filter(c=>!c.open);if(H)cl0.sort((a,b)=>(b.wanAll??-1e9)-(a.wanAll??-1e9));
   $('view').innerHTML=`<div class="sec s-${s.k}" style="margin-top:20px">${o.length?`<div class="bar srt"><select id="srt" aria-label="按哪一列排序">${cols().map(k=>`<option value="${k}" ${k===s.k?'selected':''}>按${colT(k)}排序</option>`).join('')}</select><button class="btn" data-a="dir">${dirT(s.k,s.d)}</button></div>
   <div class="hd th" role="group" aria-label="点列名排序">${cols().map(k=>`<button data-s="${k}" aria-pressed="${k===s.k}" aria-label="按${colT(k)}排序${k===s.k?'，当前'+dirT(k,s.d):''}">${colT(k)}<svg viewBox="0 0 8 12" aria-hidden="true"><path d="M4 0 8 5H0z" ${k===s.k&&s.d>0?'class="o"':''}/><path d="M4 12 0 7h8z" ${k===s.k&&s.d<0?'class="o"':''}/></svg></button>`).join('')}</div>`:''}${o.map(c=>hrow(c,tot,mx)).join('')||'<p class="note">没有持仓。</p>'}
   ${o.length?`<p class="note">占比按持仓金额加买入确认中的金额计算${sm.some(c=>c.open)?`，不含下面未计入的产品`:''}。「约」表示可赎日由买入日和最短持有天数推算，以招行显示为准。</p>`:''}</div>
-  ${cl0.length?`<div class="sec"><h2>已赎回${H?'':`，共赚 <span class="up">${sg(cl0.reduce((t,c)=>t+c.real,0))}</span>`}</h2><ul class="rows">${cl0.map(c=>`<li><button data-p="${esc(c.id)}"><span class="a">${esc(nm(c))}</span><span class="b ${cl(H?c.wanAll:c.real)}">${H?wf(c.wanAll):sg(c.real)}</span><small>${c.L[0]?.d} 至 ${c.X[c.X.length-1]?.d}</small><small>${H?`年化 ${yr(c.wanAll)}`:`万收 ${wf(c.wanAll)}`}</small></button></li>`).join('')}</ul></div>`:''}
+  ${vDue(o0)}
+  ${cl0.length?`<div class="sec"><h2>已赎回${H?'':`，共赚 <span class="up">${sg(cl0.reduce((t,c)=>t+c.real,0))}</span>`}</h2>${aft(cl0)}<ul class="rows">${cl0.map(c=>`<li><button data-p="${esc(c.id)}"><span class="a">${esc(nm(c))}</span><span class="b ${cl(H?c.wanAll:c.real)}">${H?wf(c.wanAll):sg(c.real)}</span><small>${c.L[0]?.d} 至 ${c.X[c.X.length-1]?.d}</small><small>${H?`年化 ${yr(c.wanAll)}`:`万收 ${wf(c.wanAll)}`}</small>${aft1(c)}</button></li>`).join('')}</ul></div>`:''}
   ${sm.length?`<div class="sec"><h2>未计入（${fmt(thr(),0)} 元及以下）</h2><ul class="rows">${sm.map(c=>`<li><button data-p="${esc(c.id)}"><span class="a">${esc(nm(c))}</span><span class="b">${hm(c.open?c.value+c.wait:c.maxCost)}</span></button></li>`).join('')}</ul></div>`:''}`;
 }
 function vRec(){
@@ -579,13 +763,33 @@ function curveChart(R,ds){
   sv.onpointerleave=()=>{tip.hidden=true;cx.setAttribute('visibility','hidden')};
 }
 // ---------- 弹窗
-const dlg=$('dlg'),show=(t,h)=>{const again=dlg.open&&$('dt').textContent===t;$('dt').textContent=t;$('dbody').innerHTML='';if(!dlg.open){backY=scrollY;document.documentElement.classList.add('sub');dlg.setAttribute('open','')}$('dbody').innerHTML=h;if(!again)scrollTo(0,0);ui()},shut=()=>dlg.open&&dlg.close();
-let backY=0;
-dlg.addEventListener('close',()=>{form=null;document.documentElement.classList.remove('sub');draw();scrollTo(0,backY)});
+const dlg=$('dlg'),show=(t,h)=>{const again=dlg.open&&$('dt').textContent===t;shown=true;$('dt').textContent=t;$('dbody').innerHTML='';if(!dlg.open){backY=scrollY;document.documentElement.classList.add('sub');dlg.setAttribute('open','')}$('dbody').innerHTML=h;if(!again)scrollTo(0,0);ui()};
+let backY=0,shown=false,stk=[],moving=false,leaving=false,later=null;
+const frames=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+// 进子页面：App 先把旧页面定格，网页换好内容后，App 再把新页面从右边推进来
+async function enter(fn){
+  if(moving||leaving)return;moving=true;
+  try{
+    await native('snap').catch(()=>{});
+    if(stk.length)stk[stk.length-1].y=scrollY;
+    shown=false;fn();if(!shown)return void native('unsnap').catch(()=>{}).then(resend);
+    stk.push({fn,y:0});await frames();await native('push').catch(()=>{});
+  }finally{moving=false}
+}
+// 关掉子页面：先让 App 滑回去，滑完了 App 会调用 popped
+function shut(){if(!dlg.open||leaving)return;leaving=true;native('pop').catch(()=>popped(0))}
+function closeNow(){if(!dlg.open)return;form=null;stk=[];dlg.removeAttribute('open');document.documentElement.classList.remove('sub');$('dbody').innerHTML='';draw();scrollTo(0,backY);ui()}
+// 已经滑回第 n 层，0 是标签页本身。恢复那一层的内容和滚动位置，画好后让 App 撤掉定格画面
+async function popped(n){
+  leaving=false;
+  if(n>0&&stk.length>=n){stk.length=n;const t=stk[n-1];form=null;t.fn();scrollTo(0,t.y)}else closeNow();
+  resend();await frames();native('shown').catch(()=>{});
+  if(later){const f=later;later=null;f()}
+}
 // 原生标签栏和导航栏：页面告诉它现在在哪一页，它把点击传回来
-let uiS='';function ui(){const n={view:S.view,sub:dlg.open,hide:S.hide},k=JSON.stringify(n);if(k===uiS)return;const initial=!uiS;uiS=k;native('ui',{...n,initial}).catch(()=>{})}
+let uiS='';function ui(){const n={view:S.view,sub:dlg.open,hide:S.hide,colors:[...SKINS[skin].acc,...SKINS[skin].page]},k=JSON.stringify(n);if(k===uiS)return;const initial=!uiS;uiS=k;native('ui',{...n,initial}).catch(()=>{})}
 // 原生控件：把位置和内容告诉 App，点了之后再传回来
-const NQ='.syn .btn,.bar .btn,.bar select,.seg,.db>.act .btn,.empty .btn';let ctS='',ctE=new Map(),ctR=0;
+const NQ='.syn .btn,.bar .btn,.bar select,.hrw .btn,.seg,.db>.act .btn,.empty .btn';let ctS='',ctE=new Map(),ctR=0;
 function ctl(){
   const o=document.documentElement.getBoundingClientRect(),L=[];ctE=new Map();
   for(const e of document.querySelectorAll(NQ)){
@@ -598,22 +802,23 @@ function ctl(){
 }
 const ctQ=()=>{cancelAnimationFrame(ctR);ctR=requestAnimationFrame(ctl)};
 new MutationObserver(ctQ).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true});new ResizeObserver(ctQ).observe(document.body);
-function tapped(k,v){const e=ctE.get(k),a=document.activeElement;if(!e)return;
+const resend=()=>{ctS='';ctQ()};
+function tapped(k,v){if(moving||leaving)return;const e=ctE.get(k),a=document.activeElement;if(!e)return;
   if(a&&/^(INPUT|SELECT)$/.test(a.tagName))a.blur(); // 先让输入框提交，保存时才拿得到最新的数
   if(e.tagName==='SELECT'){e.selectedIndex=v;e.dispatchEvent(new Event('change',{bubbles:true}))}else(e.classList.contains('seg')?e.children[v]:e)?.click()}
-window.ios={ctl:tapped,tab:v=>{ctS='';ctQ();shut();if(v===S.view)scrollTo({top:0,behavior:'smooth'});else go(v)},back:shut,open:k=>openForm(k,k==='sell'?{id:open().find(c=>c.sh)?.id}:{}),
+window.ios={ctl:tapped,tab:v=>{resend();closeNow();if(v===S.view)scrollTo({top:0,behavior:'smooth'});else go(v)},popped,open:k=>enter(()=>openForm(k,k==='sell'?{id:open().find(c=>c.sh)?.id}:{})),
   eye:()=>{S.hide=!S.hide;ls.set('hide',S.hide?'1':'0');draw()}};
-let tt;function toast(m,undo){clearTimeout(tt);const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='撤销';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,undo?8000:3500)}
+let tt;function toast(m,undo){if(leaving){later=()=>toast(m,undo);return}clearTimeout(tt);const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='撤销';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,undo?8000:3500)}
 function detail(id){
   const c=S.C.find(x=>x.id===id);if(!c)return;
   const p=c.p;show(nm(c),`${!p.code?`<div class="out" style="margin:0 0 14px"><b>补上产品代码，就能换成真实净值</b><br>在招行 App 点开这个产品，名称旁边就是代码。<div class="f" style="margin-top:8px"><input id="cd" class="" aria-label="产品代码" placeholder="例如 132xxxA" autocapitalize="characters"><button class="btn pri" data-a="setcode" data-i="${esc(id)}">保存代码</button></div></div>`:''}
   <dl class="kv">${S.hide?`<div><dt>日均万收</dt><dd>${wf(c.open?c.wan:c.wanAll)}</dd></div><div><dt>折年化</dt><dd>${yr(c.open?c.wan:c.wanAll)}</dd></div><div><dt>${c.open?'已持有':'买入日'}</dt><dd>${c.open?(c.since?gapD(c.since,today())+' 天':'—'):c.L[0]?.d||'—'}</dd></div>`:`<div><dt>持仓金额</dt><dd>${c.sh?fmt(c.value):'—'}</dd></div><div><dt>${c.open?'持仓收益':'已赎回收益'}</dt><dd class="${cl(c.open?c.gain:c.real)}">${sg(c.open?c.gain:c.real)}</dd></div><div><dt>持仓成本</dt><dd>${c.sh?fmt(c.cost):'—'}</dd></div>
   <div><dt>份额</dt><dd>${c.sh?fmt(c.sh):'—'}</dd></div>`}<div><dt>成本净值</dt><dd>${c.sh?fmt(c.cost/c.sh,6):'—'}</dd></div><div><dt>${c.est&&!p.code?'推算净值':'最新净值'}${c.last&&!(c.est&&p.code)?` ${c.last.d.slice(5)}`:''}</dt><dd>${c.last&&!(c.est&&p.code)?fmt(c.last.v,6):'未公布'}</dd></div></dl>
   <div class="lg"><span>净值公布<small class="mu">${p.lag?'手动指定':c.la?'按取到净值的时间识别':'还识别不出，先按 T+1'}</small></span><div class="seg" role="group" aria-label="净值公布时间">${[[0,'自动'],[1,'T+1'],[2,'T+2']].map(([k,t])=>`<button data-l="${k}" data-i="${esc(id)}" aria-pressed="${(p.lag||0)===k}">${k?t:`自动（T+${c.la||1}）`}</button>`).join('')}</div></div>
-  ${c.pts.length>1?`<div class="ch" id="ch"></div>`:''}
+  ${c.pts.length>1?`<div class="ch" id="ch"></div>`:''}${!c.est&&c.pts.length>4?`<div class="card"><div class="hrw"><h3 style="font-size:18px;font-weight:600;margin:0">收益率怎么变的</h3><div class="seg" role="group" aria-label="滚动天数">${[7,30,90].map(k=>`<button data-r="${k}" data-i="${esc(id)}">${k} 天</button>`).join('')}</div></div><p class="say" id="rh"></p><div class="ch" id="rl"></div>${c.open?'':aft1(c).replace('class="wd"','class="mu" style="display:block;font-size:15px;margin-bottom:12px"')}</div>`:''}
   <ul class="rows">${[...c.L.map(l=>['lots','买入',l]),...c.X.map(l=>['sells','赎回',l])].map(([k,n,l])=>`<li><button data-e="${esc(id)}|${k}|${esc(l.id)}"><span class="a">${n}　${l.d}</span><span class="b">${hm(l.amt)}</span><small>${l.wait?'等交易日净值公布后自动算份额':S.hide?'':`${fmt(l.sh)} 份`}</small><small>${l.wait?'':`净值 ${fmt(l.amt/l.sh,6)}`}</small></button></li>`).join('')}</ul>
   <div class="act"><button class="btn" data-a="buy" data-i="${esc(id)}">加一笔买入</button><button class="btn" data-a="sell" data-i="${esc(id)}">记赎回</button><button class="btn" data-a="nav" data-i="${esc(id)}">补净值</button><button class="btn" data-a="prod" data-i="${esc(id)}">编辑产品</button></div>`);
-  if(c.pts.length>1)chart(c);
+  if(c.pts.length>1)chart(c);roll(c);
 }
 function chart(c){
   const box=$('ch'),P=c.pts,W=box.clientWidth||560,H=170,l=54,r=12,t=14,b=24,lo=Math.min(...P.map(x=>x.v)),hi=Math.max(...P.map(x=>x.v)),sp=(hi-lo)||1e-4,t0=ts(P[0].d),t1=ts(P[P.length-1].d);
@@ -677,7 +882,7 @@ function openForm(k,o={}){
     ['A','G','D','term','redeem'].forEach(x=>$('f-'+x).onchange=go);wireCode(go)}
   if(k==='nav')show('补净值',`<div class="f"><div class="w">${esc(nm({p:S.P[o.id],id:o.id}))}</div>${inp('d','净值日期',{t:'date',v:v.d||addD(today(),-1)})}${inp('v','单位净值',{t:'number',v:v.v})}${inp('A','或填当天持仓金额（元）',{t:'number',v:v.A,w:1,ph:'自动除以份额得到净值'})}</div>${bt('保存')}`);
   if(k==='prod'){const p=S.P[o.id];show('编辑产品',`<div class="f">${inp('name','产品名称',{v:v.name??p.name,w:1})}${inp('code','产品代码',{v:v.code??p.code})}${inp('term','最短持有天数',{t:'number',v:v.term??p.term})}${inp('redeem','最近可赎日',{t:'date',v:v.redeem??p.redeem,w:1})}</div>${bt('保存','删除产品')}`)}
-  if(k==='set')show('设置',`<div class="f">${inp('thr','不计入多少元及以下的产品',{t:'number',v:v.thr??thr(),w:1})}</div>${desk?.tray?`<label style="display:flex;gap:10px;align-items:center;min-height:44px;margin-top:10px"><input type="checkbox" id="f-tray" ${ls.get('tray')==='1'?'checked':''} style="width:20px;height:20px">关窗后留在菜单栏，继续自动同步</label>`:''}${bt('保存')}${dl?'<div class="act"><button class="btn" data-a="backup">导出账本备份</button><button class="btn" data-a="import">导入账本</button><button class="btn" data-a="csv">导出每日收益 CSV</button></div>':''}<p class="note">成本、份额用交易日净值计算，与招行确认份额的规则一致。收益仅供记账，以招行显示为准。<br>账本只存在这台手机里，删除 App 会一起删掉，记得偶尔导出备份。本工具与招商银行无关。</p>`);
+  if(k==='set')show('设置',`<div class="f">${inp('thr','不计入多少元及以下的产品',{t:'number',v:v.thr??thr(),w:1})}</div><div class="sk" role="group" aria-label="配色">${Object.entries(SKINS).map(([q,v])=>`<button data-sk="${q}" aria-pressed="${q===skin}"><i style="background:linear-gradient(135deg,light-dark(${v.band}) 50%,light-dark(${v.acc}) 50%)"></i>${v.n}</button>`).join('')}</div>${desk?.tray?`<label style="display:flex;gap:10px;align-items:center;min-height:44px;margin-top:10px"><input type="checkbox" id="f-tray" ${ls.get('tray')==='1'?'checked':''} style="width:20px;height:20px">关窗后留在菜单栏，继续自动同步</label>`:''}${bt('保存')}${dl?'<div class="act"><button class="btn" data-a="backup">导出账本备份</button><button class="btn" data-a="import">导入账本</button><button class="btn" data-a="csv">导出每日收益 CSV</button></div>':''}<p class="note">成本、份额用交易日净值计算，与招行确认份额的规则一致。收益仅供记账，以招行显示为准。<br>账本只存在这台手机里，删除 App 会一起删掉，记得偶尔导出备份。本工具与招商银行无关。</p>`);
 }
 const fail=m=>{$('fe').textContent=m;return false};
 // 保存前确认代码查得到；返回新产品的基本信息
@@ -781,7 +986,8 @@ async function sync(ids){
   if(S.busy||!desk?.childProcess)return;S.busy=true;S.msg='正在取净值…';drawSync();
   const fl=[];let ok=0,ch=0;
   try{
-    const todo=S.C.filter(c=>okCode(c.p.code||'')&&(ids?ids.includes(c.id):c.open||c.est||c.p.snap));
+    const re=!ids&&ls.get('old')!==today(),gone=c=>!c.open&&!c.est&&c.X.length&&gapD(c.X[c.X.length-1].d,today())<=180; // 赎回半年内的，每天补取一次，用来对照
+    const todo=S.C.filter(c=>okCode(c.p.code||'')&&(ids?ids.includes(c.id):c.open||c.est||c.p.snap||re&&gone(c)));
     for(const[i,c]of todo.entries()){
       S.msg=`正在取净值 ${i+1}/${todo.length}`;drawSync();
       try{
@@ -792,9 +998,10 @@ async function sync(ids){
           const n=clean({pts:{...base,...got},src:'cmb',at:new Date().toISOString(),lag:Math.min(was||9,now||9)%9||undefined});await put('navs/'+c.id,n);S.N={...S.N,[c.id]:n};ch++}
         if(S.P[c.id]&&(c.p.name===c.p.code||!real&&!Object.keys(got).length)){const i=await fetchInfo(c.p.code);if(!i)throw Error('没有这个产品代码');if(c.p.name===c.p.code)await saveP(c.id,{...clean(S.P[c.id]),name:i.name,term:c.p.term||i.term})}
         const p=S.P[c.id];if(p?.snap&&S.N[c.id]){const r=infer(p.snap.A,p.snap.G,p.snap.D,S.N[c.id].pts,p.redeem&&p.term?addD(p.redeem,-p.term):'');if(!r.err){const{snap,...q}=clean(p);await saveP(c.id,{...q,lots:[{id:nid(),d:r.best,amt:r.cost,sh:r.sh}]})}}
-      }catch(e){if(/^EPERM/.test(e?.message||''))throw e;fl.push(nm(c)+'：'+(e?.message||'失败'))}
+      }catch(e){if(/^EPERM/.test(e?.message||''))throw e;if(!gone(c))fl.push(nm(c)+'：'+(e?.message||'失败'))}
       await new Promise(r=>setTimeout(r,250));
     }
+    if(re)ls.set('old',today());
     if(!ids){S.msg='正在取债市收益率…';drawSync();try{await syncMarket()}catch(e){if(/^EPERM/.test(e?.message||''))throw e;fl.push('债市收益率：'+(e?.message||'失败'))}
       const m={at:new Date().toISOString(),by:'自动同步',ok,fail:fl};await put('meta/sync',m);S.M={...S.M,sync:m}}
     S.msg='';toast(fl.length?`${fl.length} 只产品没取到净值，稍后会再试`:ch?`${ch} 只产品有新净值`:'净值已是最新');
@@ -823,15 +1030,18 @@ async function csv(){
 const mv=n=>{const[y,m]=S.ym.split('-').map(Number),t=new Date(y,m-1+n,1);S.ym=`${t.getFullYear()}-${pad(t.getMonth()+1)}`;S.sel=null;render()};
 const go=v=>{S.view=v;if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();scrollTo(0,0)};
 document.addEventListener('click',async e=>{
-  const b=e.target.closest('button');if(!b||b.disabled)return;const q=b.dataset;
+  const b=e.target.closest('button');if(!b||b.disabled||moving||leaving)return;const q=b.dataset;
+  if(q.sk){setSkin(q.sk);dlg.querySelectorAll('[data-sk]').forEach(x=>x.setAttribute('aria-pressed',x===b));return ui()}
   if(q.v)return go(q.v);if(q.d){if(b.classList.contains('f'))return;S.sel=q.d;draw();if(innerWidth<=940)$('dy')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
   if(q.m){const lt=[...daily(picked(),S.mode).keys()].filter(d=>d.startsWith(S.ym)).sort().pop();if(S.sel===lt)S.sel=null;S.mode=q.m;ls.set('mode',q.m);return render()}if(q.ym){S.ym=q.ym;S.sel=null;render();return scrollTo({top:0})}
   if(q.w){S.win=+q.w;return render()}
+  if(q.c){S.cu=q.c;ls.set('cu',q.c);const L=picked();cumV(daily(L,S.mode),L);return document.querySelector(`[data-c="${q.c}"]`)?.focus()}
+  if(q.r){S.rw=+q.r;return roll(S.C.find(c=>c.id===q.i))}
   if(q.s){const c=srt();setSrt(q.s,c.k===q.s?-c.d:COL[q.s][2]);return document.querySelector(`.th [data-s="${q.s}"]`)?.focus()}
   if(q.l){const k=+q.l,p=clean(S.P[q.i]);if((p.lag||0)===k)return;if(k)p.lag=k;else delete p.lag;try{await saveP(q.i,p);recalc();if(dlg.open){detail(q.i);dlg.querySelector(`[data-l="${k}"]`)?.focus()}}catch(x){}return}
-  if(q.p)return detail(q.p);
-  if(q.e){const[id,k,l]=q.e.split('|'),x=(S.P[id]?.[k]||[]).find(y=>y.id===l);if(x)openForm(k==='sells'?'sell':'buy',{id,edit:x});return}
-  if(b.id==='add')return openForm('menu');if(b.id==='gear')return openForm('set');
+  if(q.p)return enter(()=>detail(q.p));
+  if(q.e){const[id,k,l]=q.e.split('|'),x=(S.P[id]?.[k]||[]).find(y=>y.id===l);if(x)enter(()=>openForm(k==='sells'?'sell':'buy',{id,edit:x}));return}
+  if(b.id==='add')return enter(()=>openForm('menu'));if(b.id==='gear')return enter(()=>openForm('set'));
   const a=q.a;if(!a)return;
   if(a==='eye'){S.hide=!S.hide;ls.set('hide',S.hide?'1':'0');draw();$('hero').querySelector('.eye')?.focus();tray()}
   else if(a==='dir'){const c=srt();setSrt(c.k,-c.d);document.querySelector('[data-a=dir]')?.focus()}
@@ -839,20 +1049,21 @@ document.addEventListener('click',async e=>{
   else if(a==='again'&&form){form.f=null;form.run()}
   else if(a==='grant'&&form){const F=form;try{await desk.permissions.request(['full-access'])}catch(x){}await perm();render();if(form===F){F.f=null;F.run()}}
   else if(a==='pm')mv(-1);else if(a==='nm')mv(1);
-  else if(['buy','sell','infer','nav','prod'].includes(a))openForm(a,{id:q.i||(a==='sell'?open().find(c=>c.sh)?.id:'')});
+  else if(['buy','sell','infer','nav','prod'].includes(a)){const id=q.i||(a==='sell'?open().find(c=>c.sh)?.id:'');enter(()=>openForm(a,{id}))}
   else if(a==='save'||a==='del'){b.disabled=true;try{await(a==='save'?save():del())}catch(x){}finally{b.disabled=false}}
   else if(a==='setcode'){let c=upc($('cd').value);if(!okCode(c))return toast('代码由字母和数字组成');b.disabled=true;b.textContent='正在查…';const r=await find(c);if(b.isConnected){b.disabled=false;b.textContent='保存代码'}if(r.st==='none')return toast(`没有查到 ${c}，请核对代码`);c=r.code||c;const ex=idOf(c);if(ex&&ex!==q.i)return toast('这个代码已经用在别的产品上');try{const got=r.pts&&Object.keys(r.pts).length;if(got)await putNav(q.i,r.pts);await saveP(q.i,{...clean(S.P[q.i]),code:c});recalc();shut();if(got)toast('已保存，净值已更新');else if(desk?.childProcess)sync([q.i]);else toast('已保存，下次同步时取净值')}catch(x){}}
   else if(a==='sync'){if(desk.permissions&&S.perm!=='granted'){try{await desk.permissions.request(['full-access'])}catch(x){}await perm();if(S.perm!=='granted')return render()}sync()}
   else if(a==='perm'){try{await desk.permissions.manage()}catch(x){}await perm();render()}
   else if(a==='inst'){try{inst=(await desk.install.request())==='installed'?'installed':inst}catch(x){}render()}
   else if(a==='openapp'){try{await desk.install.open()}catch(x){}}
-  else if(a==='csv')csv();
+  else if(a==='csv')csv();else if(a==='year')enter(()=>year());
+  else if(a==='ysave'){if(card?.cv)try{await dl.save({filename:`${card.Y}理财年度回顾.png`,data:card.cv.toDataURL('image/png')})}catch(x){toast('没有存成，请再试一次')}}
   else if(a==='backup'||a==='import')native(a).catch(x=>toast(x.message));
 });
 dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!e.isComposing){e.preventDefault();e.target.blur();(dlg.querySelector('[data-a=save]')||dlg.querySelector('[data-a=setcode]'))?.click()}});
 document.addEventListener('change',e=>{if(e.target.id==='srt')return setSrt(e.target.value,COL[e.target.value][2]);if(e.target.id==='flt'){S.flt=e.target.value;ls.set('flt',S.flt);S.sel=null;render()}});
 document.addEventListener('keydown',e=>{const d=document.activeElement?.dataset?.d,k={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!d||!k)return;const t=document.querySelector(`.c[data-d="${addD(d,k)}"]`);if(t){e.preventDefault();t.focus()}});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.view==='insight'&&!dlg.open)render()},200)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if((S.view==='insight'||S.view==='calendar')&&!dlg.open)render()},200)});
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)){S.view=v;render()}});
 const perm=async()=>{try{S.perm=await desk.permissions.state('full-access')}catch{S.perm='prompt'}};
 

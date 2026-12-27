@@ -7,7 +7,7 @@
 | 版本 | 适合 | 下载 |
 |---|---|---|
 | 电脑版 | Windows 和 Mac，不用安装任何软件 | [desktop-v1.0.0](https://github.com/PhyDuck/WM-calendar/releases/tag/desktop-v1.0.0) |
-| iOS 版 | iPhone，需要有 Mac 并用 Xcode 自己安装 | [ios-v1.0.0](https://github.com/PhyDuck/WM-calendar/releases/tag/ios-v1.0.0) |
+| iOS 版 | iPhone，需要有 Mac 并用 Xcode 自己安装 | [在 Releases 里选最新的 ios 版](https://github.com/PhyDuck/WM-calendar/releases) |
 
 ![日历，图中为虚构数据](docs/cal.png)
 
@@ -35,6 +35,7 @@ iOS 版的安装步骤见 [ios/README.md](ios/README.md)。
 - **持仓**：占比、收益、净值、日均万收和可赎日，每列都能排序。
 - **解读**：国债和信用债收益率的变化，各产品对利率的敏感度，以及按固定规则生成的文字。
 - **隐藏金额**：只显示万收和占比。
+- **iOS 版 v1.1.0 新增**：当月累计曲线、环比拆解、可赎时间轴、滚动年化、赎回后对照、年度回顾图和四套配色，详见 [更新记录](ios/README.md#更新记录)。电脑版暂时还没有。
 - 电脑版开着时每小时自动同步，iOS 版打开时自动更新；每日收益可以导出 CSV。
 
 ## 计算口径
